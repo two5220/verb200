@@ -405,6 +405,7 @@
       justify-content: space-between;
       gap: 8px;
       min-width: 0;
+      flex-shrink: 0;
     }
     .vcard-meta {
       display: flex;
@@ -456,11 +457,11 @@
       gap: 7px;
       flex: 1;
       min-height: 0;
-      max-height: 76px;
+      max-height: 94px;
     }
     .form-box {
       border-radius: 12px;
-      padding: 4px 6px;
+      padding: 4px 5px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -469,6 +470,7 @@
       border: 1.5px solid transparent;
       min-width: 0;
       height: 100%;
+      overflow: hidden;
     }
     .form-box.base {
       background: #eef2ff;
@@ -487,17 +489,29 @@
       font-weight: 800;
       color: var(--muted);
       margin-bottom: 2px;
-      line-height: 1.1;
+      line-height: 1.05;
+      flex-shrink: 0;
     }
+    /* Balanced, length-adaptive English word sizing inside boxes (Folded <= 559px) */
     .form-word {
-      font-size: 18px;
+      font-size: 23px;
       font-weight: 900;
       color: #0f172a;
-      line-height: 1.15;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
       word-break: break-word;
+      max-width: 100%;
     }
-    .form-word.long-word {
-      font-size: 14px;
+    .form-word.w-md {
+      font-size: 18.5px;
+    }
+    .form-word.w-lg {
+      font-size: 15.5px;
+    }
+    .form-word.w-xl {
+      font-size: 13.5px;
+      line-height: 1.08;
     }
 
     /* Density 5 compact adjustments on smaller folded screen */
@@ -514,10 +528,17 @@
       font-size: 14px;
     }
     .cards-deck.count-5 .form-word {
-      font-size: 16px;
+      font-size: 20px;
     }
-    .cards-deck.count-5 .form-word.long-word {
-      font-size: 13px;
+    .cards-deck.count-5 .form-word.w-md {
+      font-size: 16.5px;
+    }
+    .cards-deck.count-5 .form-word.w-lg {
+      font-size: 14px;
+    }
+    .cards-deck.count-5 .form-word.w-xl {
+      font-size: 12px;
+      line-height: 1.05;
     }
 
     /* Typing Test Stage (Keyboard-Safe Top Alignment) */
@@ -613,7 +634,7 @@
       background: #6ee7b7;
     }
 
-    /* Result Screen */
+    /* Result & Dictionary Chips */
     .res-item {
       background: #ffffff;
       border: 1.5px solid var(--border);
@@ -630,7 +651,8 @@
     }
     .word-tap-chip {
       flex: 1;
-      padding: 8px 6px;
+      min-width: 0;
+      padding: 8px 5px;
       border-radius: 11px;
       background: #f8fafc;
       border: 1.5px solid var(--border);
@@ -638,12 +660,23 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
       gap: 2px;
     }
     .word-tap-chip:active {
       background: var(--indigo-soft);
       border-color: var(--indigo);
     }
+    .chip-word {
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .chip-word.w-md { font-size: 15px; }
+    .chip-word.w-lg { font-size: 13.5px; }
+    .chip-word.w-xl { font-size: 12px; }
 
     /* Quiz Stage */
     .mode-switch {
@@ -941,17 +974,24 @@
       }
       .forms-grid {
         gap: 11px;
-        max-height: 92px;
+        max-height: 114px;
       }
       .form-lbl {
         font-size: 13px;
         margin-bottom: 3px;
       }
+      /* Unfolded box word sizes */
       .form-word {
+        font-size: 29px;
+      }
+      .form-word.w-md {
         font-size: 24px;
       }
-      .form-word.long-word {
-        font-size: 19px;
+      .form-word.w-lg {
+        font-size: 20.5px;
+      }
+      .form-word.w-xl {
+        font-size: 18px;
       }
       .cards-deck.count-5 .verb-study-card {
         padding: 9px 16px;
@@ -961,11 +1001,23 @@
         font-size: 18px;
       }
       .cards-deck.count-5 .form-word {
+        font-size: 25px;
+      }
+      .cards-deck.count-5 .form-word.w-md {
         font-size: 21px;
       }
-      .cards-deck.count-5 .form-word.long-word {
-        font-size: 17px;
+      .cards-deck.count-5 .form-word.w-lg {
+        font-size: 18.5px;
       }
+      .cards-deck.count-5 .form-word.w-xl {
+        font-size: 16.5px;
+      }
+      .chip-word {
+        font-size: 20px;
+      }
+      .chip-word.w-md { font-size: 18px; }
+      .chip-word.w-lg { font-size: 16px; }
+      .chip-word.w-xl { font-size: 14.5px; }
       .test-stage {
         padding: 16px 22px;
         gap: 14px;
@@ -1124,6 +1176,8 @@
       audioSession++;
       if (activeAudio) {
         try {
+          activeAudio.onended = null;
+          activeAudio.onerror = null;
           activeAudio.pause();
           activeAudio.currentTime = 0;
         } catch (e) {}
@@ -1135,7 +1189,6 @@
     }
 
     function cleanWordForSpeech(raw) {
-      // Handle "was / were" -> first variant, "read [red]" -> "read"
       let w = String(raw || "").split("/")[0].trim();
       w = w.replace(/\[.*?\]/g, "").trim();
       return w;
@@ -1186,12 +1239,15 @@
 
         try {
           const audio = new Audio(url);
+          audio.preload = "auto";
           audio.playbackRate = rate;
           activeAudio = audio;
           let settled = false;
           const finish = () => {
             if (!settled) {
               settled = true;
+              audio.onended = null;
+              audio.onerror = null;
               if (activeAudio === audio) activeAudio = null;
               resolve();
             }
@@ -1200,6 +1256,9 @@
           audio.onerror = () => {
             if (!settled) {
               settled = true;
+              audio.onended = null;
+              audio.onerror = null;
+              if (activeAudio === audio) activeAudio = null;
               fallbackTts();
             }
           };
@@ -1208,6 +1267,9 @@
             p.catch(() => {
               if (!settled) {
                 settled = true;
+                audio.onended = null;
+                audio.onerror = null;
+                if (activeAudio === audio) activeAudio = null;
                 fallbackTts();
               }
             });
@@ -1282,18 +1344,15 @@
         accent: "US",
         rate: 1.0,
         sfxOn: true,
-        // Memorization & Typing Cycle
         memCount: 5,
         memTime: 60,
         memCycleNum: 1,
         memQueue: shuffleIds(VERBS.map(v => v.id)),
         memDoneIds: [],
-        memWrongMap: {}, // id -> fail count
+        memWrongMap: {},
         memReports: [],
-        // Active Memorization / Typing Session (auto-resumed on reload)
-        memSession: null, // { phase: 'study'|'test'|'result', ids, timeLeft, startedAt, endAt, focusIdx, inputs: {id:{past,pp}}, resultData, retryCycle }
-        // Quiz State (2 independent 200-verb cycles)
-        quizMode: "forms", // 'forms' | 'meaning'
+        memSession: null,
+        quizMode: "forms",
         quizCycles: {
           forms: {
             cycleNum: 1,
@@ -1307,7 +1366,7 @@
             wrongMap: {},
             reports: [],
             startedAt: Date.now(),
-            activeQ: null // { verbId, choices, answeredIdx }
+            activeQ: null
           },
           meaning: {
             cycleNum: 1,
@@ -1324,8 +1383,7 @@
             activeQ: null
           }
         },
-        // Report & Dictionary Filters
-        repSub: "all", // 'all' | 'mem' | 'forms' | 'meaning'
+        repSub: "all",
         dictQuery: "",
         dictPattern: "ALL",
         dictLevel: "ALL",
@@ -1339,7 +1397,6 @@
       const base = defaultState();
       if (!raw || typeof raw !== "object") return base;
       const merged = Object.assign(base, raw);
-      // Enforce max 5 words and remove 5-min (300s) preset
       merged.memCount = Math.min(5, Math.max(1, Number(merged.memCount) || 5));
       if (merged.memTime === 300 || merged.memTime > 240) merged.memTime = 180;
       if (merged.rate !== 1.0 && merged.rate !== 1.25) merged.rate = 1.0;
@@ -1486,18 +1543,28 @@
        ========================================================================= */
     function startMemorization(customIds = null, retryCycle = null) {
       stopSpeech();
-      let batchIds = customIds;
-      if (!batchIds) {
+      let batchIds = null;
+      let retryQueue = [];
+
+      if (customIds && customIds.length > 0) {
+        const take = Math.min(state.memCount, customIds.length);
+        batchIds = customIds.slice(0, take);
+        retryQueue = customIds.slice(take);
+      } else {
         if (state.memQueue.length === 0) {
           state.memQueue = shuffleIds(VERBS.map(v => v.id));
         }
         const takeCount = Math.min(state.memCount, state.memQueue.length);
         batchIds = state.memQueue.slice(0, takeCount);
       }
+
       const inputs = {};
       batchIds.forEach(id => {
         inputs[id] = { past: "", pp: "" };
+        const v = VERB_MAP[id];
+        if (v) preloadWords([v.base, v.past, v.pp]);
       });
+
       state.memSession = {
         phase: "study",
         ids: batchIds,
@@ -1506,13 +1573,12 @@
         focusIdx: 0,
         inputs,
         resultData: null,
-        retryCycle
+        retryCycle,
+        retryQueue
       };
       saveState();
       render();
       startStudyTickerIfNeeded();
-      const firstV = VERB_MAP[batchIds[0]];
-      if (firstV) speakTriple(firstV);
     }
 
     function goToTestPhase() {
@@ -1535,7 +1601,6 @@
       if (!u) return false;
       const variants = String(expectedStr).split("/").map(x => clean(x));
       if (variants.includes(u)) return true;
-      // Also allow typing full slash string like "was / were" or "was/were"
       const fullNormalized = variants.join("/");
       return u.replace(/\s*\/\s*/g, "/") === fullNormalized;
     }
@@ -1544,6 +1609,7 @@
       const ses = state.memSession;
       if (!ses || ses.phase !== "test") return;
       stopSpeech();
+      clearInterval(studyInterval);
 
       const results = ses.ids.map(id => {
         const v = VERB_MAP[id];
@@ -1568,7 +1634,6 @@
         state.memWrongMap[r.id] = (state.memWrongMap[r.id] || 0) + 1;
       });
 
-      // Advance main cycle queue only if not in retry mode
       let completedCycleReport = null;
       if (!ses.retryCycle) {
         const testedSet = new Set(ses.ids);
@@ -1577,7 +1642,6 @@
         ses.ids.forEach(id => doneSet.add(id));
         state.memDoneIds = Array.from(doneSet);
 
-        // Record session-level wrong IDs for current cycle
         if (!state._currentMemCycleWrong) state._currentMemCycleWrong = [];
         if (!state._currentMemCycleStart) state._currentMemCycleStart = ses.startedAt;
         wrongResults.forEach(r => {
@@ -1586,7 +1650,6 @@
           }
         });
 
-        // Check if 200-verb cycle is complete!
         if (state.memDoneIds.length >= 200 || state.memQueue.length === 0) {
           const wrongIds = [...state._currentMemCycleWrong];
           const wrongRate = Math.round((wrongIds.length / 200) * 100);
@@ -1648,22 +1711,18 @@
       const correct = `${v.past} · ${v.pp}`;
       const distractors = new Set();
 
-      // 1) Regularized -ed trap
       const reg = v.base.endsWith("e") ? `${v.base}d` : `${v.base}ed`;
       distractors.add(`${reg} · ${reg}`);
 
-      // 2) Swapped past & pp or repeated past / repeated pp
       if (v.past !== v.pp) {
         distractors.add(`${v.pp} · ${v.past}`);
         distractors.add(`${v.past} · ${v.past}`);
         distractors.add(`${v.pp} · ${v.pp}`);
       } else {
-        // A-A-A or A-B-B -> create A-B-C -en trap
         distractors.add(`${v.past} · ${v.base}en`);
         distractors.add(`${v.base} · ${v.past}`);
       }
 
-      // 3) Similar pattern verbs from dataset
       const samePat = VERBS.filter(x => x.id !== v.id && x.pattern === v.pattern);
       for (let i = 0; i < 8 && distractors.size < 4; i++) {
         const pick = samePat[Math.floor(Math.random() * samePat.length)];
@@ -1681,11 +1740,13 @@
     function generateMeaningChoices(v) {
       const correct = v.meaning;
       const coreWords = correct.split(/[,·()~\s]+/).filter(w => w.length >= 2);
-      const candidates = VERBS.filter(x => {
+      let candidates = VERBS.filter(x => {
         if (x.id === v.id || x.meaning === correct) return false;
-        // Avoid overlapping core Korean words so choices are unambiguous
         return !coreWords.some(cw => x.meaning.includes(cw));
       });
+      if (candidates.length < 2) {
+        candidates = VERBS.filter(x => x.id !== v.id && x.meaning !== correct);
+      }
       const picked = shuffleIds(candidates).slice(0, 2).map(x => x.meaning);
       return shuffleIds([correct, ...picked]).map(text => ({
         text,
@@ -1739,13 +1800,13 @@
         spawnFloatFx("❌ 오답", fxX, fxY, "#e11d48");
       }
 
-      // Speak all 3 forms immediately
       speakTriple(v);
       saveState();
       render();
     }
 
     function nextQuizQuestion() {
+      stopSpeech();
       const mode = state.quizMode;
       const qc = state.quizCycles[mode];
       if (!qc || !qc.activeQ) return;
@@ -1755,7 +1816,6 @@
       if (!qc.doneIds.includes(curId)) qc.doneIds.push(curId);
       qc.activeQ = null;
 
-      // Cycle complete check (200 verbs)
       if (qc.doneIds.length >= 200 || qc.queue.length === 0) {
         const wrongIds = [...qc.wrongIds];
         const wrongRate = Math.round((wrongIds.length / 200) * 100);
@@ -1840,6 +1900,14 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
+    }
+
+    function getWordSizeClass(str) {
+      const len = String(str || "").length;
+      if (len >= 19) return "w-xl";
+      if (len >= 14) return "w-lg";
+      if (len >= 9) return "w-md";
+      return "";
     }
 
     function renderHeader() {
@@ -1973,15 +2041,15 @@
                 <div class="forms-grid">
                   <button class="form-box base" data-action="speak-one" data-word="${esc(v.base)}">
                     <span class="form-lbl">원형</span>
-                    <span class="form-word ${v.base.length > 10 ? "long-word" : ""}">${esc(v.base)}</span>
+                    <span class="form-word ${getWordSizeClass(v.base)}">${esc(v.base)}</span>
                   </button>
                   <button class="form-box past" data-action="speak-one" data-word="${esc(v.past)}">
                     <span class="form-lbl">과거</span>
-                    <span class="form-word ${v.past.length > 10 ? "long-word" : ""}">${esc(v.past)}</span>
+                    <span class="form-word ${getWordSizeClass(v.past)}">${esc(v.past)}</span>
                   </button>
                   <button class="form-box pp" data-action="speak-one" data-word="${esc(v.pp)}">
                     <span class="form-lbl">과거분사</span>
-                    <span class="form-word ${v.pp.length > 10 ? "long-word" : ""}">${esc(v.pp)}</span>
+                    <span class="form-word ${getWordSizeClass(v.pp)}">${esc(v.pp)}</span>
                   </button>
                 </div>
               </div>
@@ -2055,6 +2123,7 @@
       const ses = state.memSession;
       const rd = ses.resultData;
       const wrongIds = rd.results.filter(r => !r.allOk).map(r => r.id);
+      const hasMoreRetry = Array.isArray(ses.retryQueue) && ses.retryQueue.length > 0;
 
       return `
         <div class="scroll-area">
@@ -2085,16 +2154,16 @@
                 <div style="display:flex; gap:7px;">
                   <button class="word-tap-chip" data-action="speak-one" data-word="${esc(v.base)}">
                     <span style="font-size:11px; font-weight:800; color:var(--muted);">원형 🔈</span>
-                    <span style="font-size:16px; font-weight:900;">${esc(v.base)}</span>
+                    <span class="chip-word ${getWordSizeClass(v.base)}">${esc(v.base)}</span>
                   </button>
                   <button class="word-tap-chip" data-action="speak-one" data-word="${esc(v.past)}" style="border-color:${r.pastOk ? "#6ee7b7" : "#fda4af"}; background:${r.pastOk ? "#ecfdf5" : "#fff1f2"};">
                     <span style="font-size:11px; font-weight:800; color:var(--muted);">과거 🔈</span>
-                    <span style="font-size:16px; font-weight:900; color:${r.pastOk ? "#065f46" : "#be123c"};">${esc(v.past)}</span>
+                    <span class="chip-word ${getWordSizeClass(v.past)}" style="color:${r.pastOk ? "#065f46" : "#be123c"};">${esc(v.past)}</span>
                     ${!r.pastOk ? `<span style="font-size:11px; color:#e11d48; text-decoration:line-through;">입력: ${esc(r.userPast || "미입력")}</span>` : ""}
                   </button>
                   <button class="word-tap-chip" data-action="speak-one" data-word="${esc(v.pp)}" style="border-color:${r.ppOk ? "#6ee7b7" : "#fda4af"}; background:${r.ppOk ? "#ecfdf5" : "#fff1f2"};">
                     <span style="font-size:11px; font-weight:800; color:var(--muted);">과거분사 🔈</span>
-                    <span style="font-size:16px; font-weight:900; color:${r.ppOk ? "#065f46" : "#be123c"};">${esc(v.pp)}</span>
+                    <span class="chip-word ${getWordSizeClass(v.pp)}" style="color:${r.ppOk ? "#065f46" : "#be123c"};">${esc(v.pp)}</span>
                     ${!r.ppOk ? `<span style="font-size:11px; color:#e11d48; text-decoration:line-through;">입력: ${esc(r.userPp || "미입력")}</span>` : ""}
                   </button>
                 </div>
@@ -2108,9 +2177,15 @@
                 🔥 방금 틀린 ${wrongIds.length}개만 다시 암기하기
               </button>
             ` : ""}
-            <button class="btn-primary" data-action="next-mem-batch">
-              ➡️ 다음 단어 계속 암기하기 (${state.memDoneIds.length}/200 완료)
-            </button>
+            ${hasMoreRetry ? `
+              <button class="btn-primary" data-action="next-retry-batch">
+                ➡️ 남은 회차 오답 계속 암기하기 (${ses.retryQueue.length}개 남음)
+              </button>
+            ` : `
+              <button class="btn-primary" data-action="next-mem-batch">
+                ➡️ 다음 단어 계속 암기하기 (${state.memDoneIds.length}/200 완료)
+              </button>
+            `}
           </div>
         </div>
       `;
@@ -2372,13 +2447,13 @@
               </div>
               <div style="display:flex; gap:6px;">
                 <button class="word-tap-chip" data-action="speak-one" data-word="${esc(v.base)}">
-                  <span style="font-size:16px; font-weight:900; color:var(--indigo);">${esc(v.base)}</span>
+                  <span class="chip-word ${getWordSizeClass(v.base)}" style="color:var(--indigo);">${esc(v.base)}</span>
                 </button>
                 <button class="word-tap-chip" data-action="speak-one" data-word="${esc(v.past)}">
-                  <span style="font-size:16px; font-weight:900;">${esc(v.past)}</span>
+                  <span class="chip-word ${getWordSizeClass(v.past)}">${esc(v.past)}</span>
                 </button>
                 <button class="word-tap-chip" data-action="speak-one" data-word="${esc(v.pp)}">
-                  <span style="font-size:16px; font-weight:900;">${esc(v.pp)}</span>
+                  <span class="chip-word ${getWordSizeClass(v.pp)}">${esc(v.pp)}</span>
                 </button>
               </div>
             </div>
@@ -2426,7 +2501,6 @@
        9. EVENT DELEGATION & INPUT BINDINGS
        ========================================================================= */
     function bindDynamicInputs() {
-      // Typing test inputs
       document.querySelectorAll(".verb-input").forEach(inp => {
         inp.addEventListener("input", e => {
           const vid = Number(e.target.dataset.vid);
@@ -2461,7 +2535,6 @@
         });
       });
 
-      // Safe pointerdown on Grade button so mobile blur never cancels tap
       const gradeBtn = document.getElementById("btn-grade-now");
       if (gradeBtn) {
         gradeBtn.addEventListener("pointerdown", e => {
@@ -2470,7 +2543,6 @@
         });
       }
 
-      // Dictionary search input
       const dictInp = document.getElementById("dict-search-inp");
       if (dictInp) {
         dictInp.addEventListener("input", e => {
@@ -2486,7 +2558,6 @@
         });
       }
 
-      // Backup import input
       const impInp = document.getElementById("import-file-inp");
       if (impInp) {
         impInp.addEventListener("change", e => {
@@ -2610,7 +2681,12 @@
       } else if (act === "retry-session-wrong") {
         if (state.memSession && state.memSession.resultData) {
           const wrongIds = state.memSession.resultData.results.filter(r => !r.allOk).map(r => r.id);
-          startMemorization(wrongIds, true);
+          const pendingRetry = state.memSession.retryQueue || [];
+          startMemorization([...wrongIds, ...pendingRetry], true);
+        }
+      } else if (act === "next-retry-batch") {
+        if (state.memSession && Array.isArray(state.memSession.retryQueue) && state.memSession.retryQueue.length > 0) {
+          startMemorization([...state.memSession.retryQueue], true);
         }
       } else if (act === "next-mem-batch") {
         stopSpeech();
