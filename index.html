@@ -1,0 +1,2778 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>이창건의 불규칙동사 200 마스터</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0f172a">
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+    }
+  </script>
+  <style>
+    /* =========================================================================
+       1. GALAXY FOLD 8 HIGH-LEGIBILITY DESIGN SYSTEM (FOLDED & UNFOLDED)
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 6px 16px rgba(15, 23, 42, 0.10);
+      --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    input, button, select {
+      font-family: inherit;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+      color: inherit;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* App Shell */
+    #app {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 960px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      flex-shrink: 0;
+      background: #ffffff;
+      border-bottom: 1.5px solid var(--border);
+      padding: 10px 14px 8px;
+      z-index: 20;
+    }
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #0f172a;
+    }
+    .cycle-pill {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .ctrl-btn {
+      height: 34px;
+      padding: 0 9px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1.5px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text);
+    }
+    .ctrl-btn.active {
+      background: var(--indigo-soft);
+      border-color: #a5b4fc;
+      color: var(--indigo);
+    }
+    .prog-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 7px;
+    }
+    .prog-track {
+      flex: 1;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .prog-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Viewport */
+    .main-view {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+    }
+    .scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .fixed-area {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+      overflow: hidden;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      flex-shrink: 0;
+      background: #ffffff;
+      border-top: 1.5px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+      gap: 6px;
+      z-index: 20;
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 4px;
+      border-radius: 12px;
+      color: var(--muted);
+      gap: 3px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn.active {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+    }
+    .nav-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+    .nav-label {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Common Cards & Buttons */
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, #4338ca 0%, #6d28d9 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-md);
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 17px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #4f46e5, #4338ca);
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 14px rgba(79, 70, 229, 0.32);
+    }
+    .btn-secondary {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669, #047857);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.30);
+    }
+    .btn-amber {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+    }
+
+    /* Setup Controls */
+    .setup-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .setup-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .step-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #f1f5f9;
+      border: 1.5px solid var(--border);
+      font-size: 24px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-btn:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .step-val {
+      min-width: 64px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--indigo);
+      font-variant-numeric: tabular-nums;
+    }
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .preset-btn {
+      padding: 12px 4px;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .preset-btn.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+
+    /* Memorization Stage (Zero Scroll, 1~5 Cards Fit Screen) */
+    .mem-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .timer-badge {
+      font-size: 20px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--indigo);
+    }
+    .timer-badge.urgent {
+      color: var(--rose);
+      animation: pulseUrgent 0.8s infinite alternate;
+    }
+    @keyframes pulseUrgent {
+      from { opacity: 1; }
+      to { opacity: 0.5; }
+    }
+    .cards-deck {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow: hidden;
+    }
+    .verb-study-card {
+      flex: 1;
+      min-height: 0;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .vcard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+    .vcard-meta {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+      overflow: hidden;
+    }
+    .vcard-meaning {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .vcard-ipa {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--indigo);
+      flex-shrink: 0;
+    }
+    .vcard-pat {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .speak-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      flex: 1;
+      min-height: 0;
+      max-height: 94px;
+    }
+    .form-box {
+      border-radius: 12px;
+      padding: 4px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1.5px solid transparent;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    .form-box.base {
+      background: #eef2ff;
+      border-color: #c7d2fe;
+    }
+    .form-box.past {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+    .form-box.pp {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+    .form-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 2px;
+      line-height: 1.05;
+      flex-shrink: 0;
+    }
+    /* Balanced, length-adaptive English word sizing inside boxes (Folded <= 559px) */
+    .form-word {
+      font-size: 23px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      max-width: 100%;
+    }
+    .form-word.w-md {
+      font-size: 18.5px;
+    }
+    .form-word.w-lg {
+      font-size: 15.5px;
+    }
+    .form-word.w-xl {
+      font-size: 13.5px;
+      line-height: 1.08;
+    }
+
+    /* Density 5 compact adjustments on smaller folded screen */
+    .cards-deck.count-5 .verb-study-card {
+      padding: 6px 10px;
+      gap: 4px;
+    }
+    .cards-deck.count-5 .vcard-meaning {
+      font-size: 15px;
+    }
+    .cards-deck.count-5 .speak-mini {
+      width: 30px;
+      height: 30px;
+      font-size: 14px;
+    }
+    .cards-deck.count-5 .form-word {
+      font-size: 20px;
+    }
+    .cards-deck.count-5 .form-word.w-md {
+      font-size: 16.5px;
+    }
+    .cards-deck.count-5 .form-word.w-lg {
+      font-size: 14px;
+    }
+    .cards-deck.count-5 .form-word.w-xl {
+      font-size: 12px;
+      line-height: 1.05;
+    }
+    .form-sub-err {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #e11d48;
+      line-height: 1.05;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .cards-deck.count-5 .form-sub-err {
+      font-size: 9.5px;
+      margin-top: 1px;
+    }
+    .cards-deck.count-5 .form-box.has-err .form-word {
+      font-size: 17px;
+    }
+    .cards-deck.count-5 .form-box.has-err .form-word.w-md {
+      font-size: 14.5px;
+    }
+    .cards-deck.count-5 .form-box.has-err .form-word.w-lg {
+      font-size: 12.5px;
+    }
+    .cards-deck.count-5 .form-box.has-err .form-word.w-xl {
+      font-size: 11px;
+    }
+
+    /* Typing Test Stage (Keyboard-Safe Top Alignment) */
+    .test-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 10px 12px;
+      gap: 10px;
+      overflow-y: auto;
+    }
+    .test-card {
+      background: #ffffff;
+      border: 2px solid #a5b4fc;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    .test-base-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #f1f5f9;
+    }
+    .test-base-word {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--indigo);
+      letter-spacing: -0.02em;
+    }
+    .test-hint-text {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 3px;
+    }
+    .input-group {
+      margin-bottom: 10px;
+    }
+    .input-lbl {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .verb-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: #f8fafc;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .verb-input:focus {
+      border-color: var(--indigo);
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+    .test-nav-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .dot-strip {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .step-dot {
+      height: 9px;
+      width: 9px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      transition: all 0.2s;
+    }
+    .step-dot.active {
+      width: 26px;
+      background: var(--indigo);
+    }
+    .step-dot.filled {
+      background: #6ee7b7;
+    }
+
+    /* Result & Dictionary Chips */
+    .res-item {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .res-item.ok {
+      border-left: 6px solid var(--emerald);
+    }
+    .res-item.bad {
+      border-left: 6px solid var(--rose);
+      background: #fffafb;
+    }
+    .word-tap-chip {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 5px;
+      border-radius: 11px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+    .word-tap-chip:active {
+      background: var(--indigo-soft);
+      border-color: var(--indigo);
+    }
+    .chip-word {
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.15;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .chip-word.w-md { font-size: 15px; }
+    .chip-word.w-lg { font-size: 13.5px; }
+    .chip-word.w-xl { font-size: 12px; }
+
+    /* Quiz Stage */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    .mode-tab {
+      padding: 11px 8px;
+      border-radius: 11px;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--muted);
+      text-align: center;
+    }
+    .mode-tab.active {
+      background: #ffffff;
+      color: var(--indigo);
+      box-shadow: var(--shadow-sm);
+    }
+    .quiz-prompt-card {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow-md);
+    }
+    .quiz-main-word {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .quiz-choice-btn {
+      width: 100%;
+      padding: 16px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s, border-color 0.15s, background 0.15s;
+    }
+    .quiz-choice-btn.correct {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: #065f46;
+    }
+    .quiz-choice-btn.wrong {
+      background: var(--rose-soft);
+      border-color: var(--rose);
+      color: #9f1239;
+      animation: shakeX 0.35s;
+    }
+    .quiz-choice-btn.dim {
+      opacity: 0.5;
+    }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    /* Report & Dictionary */
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 13px;
+      margin-bottom: 12px;
+    }
+    .sub-tab {
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      text-align: center;
+    }
+    .sub-tab.active {
+      background: #ffffff;
+      color: var(--indigo);
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .kpi-box {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+    .kpi-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--indigo);
+    }
+    .kpi-lbl {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .search-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 9px;
+      outline: none;
+    }
+    .chip-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .filter-chip {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .filter-chip.active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #ffffff;
+    }
+
+    /* Floating FX & Toast */
+    .fx-float {
+      position: fixed;
+      pointer-events: none;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--emerald);
+      text-shadow: 0 2px 6px rgba(255,255,255,0.95);
+      animation: floatUp 0.85s ease-out forwards;
+      z-index: 999;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+      100% { opacity: 0; transform: translate(-50%, -46px) scale(1.15); }
+    }
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.94);
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      z-index: 1000;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      white-space: nowrap;
+    }
+
+    /* =========================================================================
+       2. GALAXY FOLD 8 UNFOLDED INNER DISPLAY ENHANCEMENTS (>= 560px)
+       ========================================================================= */
+    @media (min-width: 560px) {
+      .topbar {
+        padding: 12px 20px 10px;
+      }
+      .brand-title {
+        font-size: 20px;
+      }
+      .cycle-pill {
+        font-size: 14px;
+        padding: 4px 11px;
+      }
+      .ctrl-btn {
+        height: 40px;
+        padding: 0 13px;
+        font-size: 15px;
+      }
+      .prog-track {
+        height: 9px;
+      }
+      .prog-label {
+        font-size: 15px;
+      }
+      .scroll-area {
+        padding: 18px 22px;
+      }
+      .fixed-area {
+        padding: 14px 20px;
+      }
+      .bottom-nav {
+        padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px));
+        gap: 10px;
+      }
+      .nav-btn {
+        padding: 9px 6px;
+      }
+      .nav-icon {
+        font-size: 23px;
+      }
+      .nav-label {
+        font-size: 15px;
+      }
+      .card {
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .hero-banner {
+        padding: 22px;
+        margin-bottom: 16px;
+      }
+      .setup-title {
+        font-size: 20px;
+      }
+      .setup-sub {
+        font-size: 15px;
+      }
+      .step-btn {
+        width: 54px;
+        height: 54px;
+        font-size: 28px;
+      }
+      .step-val {
+        min-width: 78px;
+        font-size: 32px;
+      }
+      .preset-btn {
+        padding: 15px 8px;
+        font-size: 18px;
+      }
+      .btn-primary {
+        padding: 20px;
+        font-size: 21px;
+      }
+      .btn-secondary {
+        padding: 14px 18px;
+        font-size: 17px;
+      }
+      .mem-bar {
+        padding: 10px 16px;
+        margin-bottom: 12px;
+      }
+      .timer-badge {
+        font-size: 24px;
+      }
+      .cards-deck {
+        gap: 11px;
+      }
+      .verb-study-card {
+        padding: 12px 18px;
+        gap: 8px;
+      }
+      .vcard-meaning {
+        font-size: 20px;
+      }
+      .vcard-ipa {
+        font-size: 16px;
+      }
+      .vcard-pat {
+        font-size: 13px;
+        padding: 3px 9px;
+      }
+      .speak-mini {
+        width: 40px;
+        height: 40px;
+        font-size: 19px;
+      }
+      .forms-grid {
+        gap: 11px;
+        max-height: 114px;
+      }
+      .form-lbl {
+        font-size: 13px;
+        margin-bottom: 3px;
+      }
+      /* Unfolded box word sizes */
+      .form-word {
+        font-size: 29px;
+      }
+      .form-word.w-md {
+        font-size: 24px;
+      }
+      .form-word.w-lg {
+        font-size: 20.5px;
+      }
+      .form-word.w-xl {
+        font-size: 18px;
+      }
+      .cards-deck.count-5 .verb-study-card {
+        padding: 9px 16px;
+        gap: 6px;
+      }
+      .cards-deck.count-5 .vcard-meaning {
+        font-size: 18px;
+      }
+      .cards-deck.count-5 .form-word {
+        font-size: 25px;
+      }
+      .cards-deck.count-5 .form-word.w-md {
+        font-size: 21px;
+      }
+      .cards-deck.count-5 .form-word.w-lg {
+        font-size: 18.5px;
+      }
+      .cards-deck.count-5 .form-word.w-xl {
+        font-size: 16.5px;
+      }
+      .chip-word {
+        font-size: 20px;
+      }
+      .chip-word.w-md { font-size: 18px; }
+      .chip-word.w-lg { font-size: 16px; }
+      .chip-word.w-xl { font-size: 14.5px; }
+      .test-stage {
+        padding: 16px 22px;
+        gap: 14px;
+      }
+      .test-card {
+        padding: 22px;
+      }
+      .test-base-word {
+        font-size: 34px;
+      }
+      .test-hint-text {
+        font-size: 18px;
+      }
+      .input-lbl {
+        font-size: 15px;
+      }
+      .verb-input {
+        height: 54px;
+        font-size: 21px;
+      }
+      .mode-tab {
+        padding: 13px 10px;
+        font-size: 17px;
+      }
+      .quiz-prompt-card {
+        padding: 26px 20px;
+      }
+      .quiz-main-word {
+        font-size: 36px;
+      }
+      .quiz-choice-btn {
+        padding: 19px;
+        font-size: 21px;
+      }
+      .sub-tab {
+        padding: 11px 6px;
+        font-size: 15px;
+      }
+      .kpi-num {
+        font-size: 27px;
+      }
+      .kpi-lbl {
+        font-size: 14px;
+      }
+      .search-input {
+        height: 52px;
+        font-size: 18px;
+      }
+      .filter-chip {
+        padding: 9px 15px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+  (function() {
+    "use strict";
+
+    /* =========================================================================
+       1. VERB DATASET (200 VERBS FROM EXCEL + NUANCE MEANINGS + US IPA)
+       ========================================================================= */
+    const RAW_VERBS = [[1, "abide", "abode", "abode", "머무르다, (규칙·결정을) 따르다·준수하다, 참다", "A-B-B", "심화", "/əˈbaɪd/"], [2, "arise", "arose", "arisen", "(문제·기회가) 생겨나다, 발생하다, 일어나다", "A-B-C", "필수", "/əˈraɪz/"], [3, "awake", "awoke", "awoken", "잠에서 깨다, 깨우다, (감정을) 일깨우다", "A-B-C", "중급", "/əˈweɪk/"], [4, "be", "was / were", "been", "~이다, (어디에) 있다, 존재하다", "A-B-C", "필수", "/biː/"], [5, "bear", "bore", "borne / born", "참다·견디다, (아이를) 낳다, (짐·책임을) 지다", "A-B-C", "필수", "/beər/"], [6, "beat", "beat", "beaten", "이기다, 때리다, (심장이) 뛰다 (A-A-B형)", "A-B-C", "필수", "/biːt/"], [7, "become", "became", "become", "~이 되다, (~에) 어울리다", "A-B-A", "필수", "/bɪˈkʌm/"], [8, "begin", "began", "begun", "시작하다, 개시하다", "A-B-C", "필수", "/bɪˈɡɪn/"], [9, "bend", "bent", "bent", "구부리다, (몸을) 숙이다, 휘다", "A-B-B", "필수", "/bend/"], [10, "bet", "bet", "bet", "내기하다, 돈을 걸다, 틀림없다고 장담하다", "A-A-A", "필수", "/bet/"], [11, "bid", "bid", "bid", "입찰하다, (가격을) 부르다, 명하다·인사를 건네다", "A-A-A", "심화", "/bɪd/"], [12, "bind", "bound", "bound", "묶다, 결속시키다, (책) 제본하다", "A-B-B", "중급", "/baɪnd/"], [13, "bite", "bit", "bitten", "물다, 깨물다, (추위가) 에이다", "A-B-C", "필수", "/baɪt/"], [14, "bleed", "bled", "bled", "피를 흘리다, 출혈하다, (색·물이) 번지다", "A-B-B", "중급", "/bliːd/"], [15, "blow", "blew", "blown", "(바람이) 불다, 불어 끄다, 날려버리다", "A-B-C", "필수", "/bloʊ/"], [16, "break", "broke", "broken", "깨뜨리다, 고장 내다, (규칙·약속을) 어기다", "A-B-C", "필수", "/breɪk/"], [17, "breed", "bred", "bred", "번식하다, 사육하다, (문제·감정을) 야기하다", "A-B-B", "중급", "/briːd/"], [18, "bring", "brought", "brought", "가져오다, 데려오다, (결과를) 불러오다", "A-B-B", "필수", "/brɪŋ/"], [19, "broadcast", "broadcast", "broadcast", "방송하다, 방영하다, 널리 퍼뜨리다", "A-A-A", "필수", "/ˈbrɔːdkæst/"], [20, "build", "built", "built", "짓다, 건설하다, (신뢰·기반을) 쌓다", "A-B-B", "필수", "/bɪld/"], [21, "burn", "burnt / burned", "burnt / burned", "타다, 태우다, 화상을 입다", "A-B-B", "필수", "/bɜːrn/"], [22, "burst", "burst", "burst", "터지다, 폭발하다, (감정이) 북받치다", "A-A-A", "필수", "/bɜːrst/"], [23, "buy", "bought", "bought", "사다, 구입하다, (말을) 믿어주다", "A-B-B", "필수", "/baɪ/"], [24, "cast", "cast", "cast", "던지다, 배역을 맡기다, (시선·표·그림자를) 드리우다", "A-A-A", "필수", "/kæst/"], [25, "catch", "caught", "caught", "잡다, (차·병·감기에) 타다·걸리다, 알아듣다", "A-B-B", "필수", "/kætʃ/"], [26, "choose", "chose", "chosen", "선택하다, 고르다, (~하기로) 결정하다", "A-B-C", "필수", "/tʃuːz/"], [27, "cling", "clung", "clung", "달라붙다, 꼭 매달리다, (신념에) 집착하다", "A-B-B", "심화", "/klɪŋ/"], [28, "come", "came", "come", "오다, 도착하다, (~한 상태에) 이르다", "A-B-A", "필수", "/kʌm/"], [29, "cost", "cost", "cost", "비용이 들다, (~의 대가를) 치르게 하다", "A-A-A", "필수", "/kɔːst/"], [30, "creep", "crept", "crept", "기어가다, 살금살금 다가가다, 서서히 퍼지다", "A-B-B", "심화", "/kriːp/"], [31, "cut", "cut", "cut", "자르다, 베다, (비용·양을) 삭감하다", "A-A-A", "필수", "/kʌt/"], [32, "deal", "dealt", "dealt", "다루다·처리하다, 거래하다, (카드를) 나눠주다", "A-B-B", "필수", "/diːl/"], [33, "dig", "dug", "dug", "(땅을) 파다, 파헤치다, (구어) 아주 좋아하다", "A-B-B", "필수", "/dɪɡ/"], [34, "do", "did", "done", "하다, 행하다, (일을) 처리하다", "A-B-C", "필수", "/duː/"], [35, "draw", "drew", "drawn", "그리다, (커튼·관심을) 끌다, (돈을) 인출하다", "A-B-C", "필수", "/drɔː/"], [36, "dream", "dreamt / dreamed", "dreamt / dreamed", "꿈꾸다, (미래를) 꿈꾸다·상상하다", "A-B-B", "필수", "/driːm/"], [37, "drink", "drank", "drunk", "마시다, 술을 마시다", "A-B-C", "필수", "/drɪŋk/"], [38, "drive", "drove", "driven", "운전하다, 몰다, (~하도록) 몰아붙이다·추진하다", "A-B-C", "필수", "/draɪv/"], [39, "dwell", "dwelt", "dwelt", "거주하다·살다, (생각에) 깊이 머무르다·집착하다", "A-B-B", "심화", "/dwel/"], [40, "eat", "ate", "eaten", "먹다, 식사하다, (마음을) 갉아먹다", "A-B-C", "필수", "/iːt/"], [41, "fall", "fell", "fallen", "떨어지다, 넘어지다, (수치가) 하락하다", "A-B-C", "필수", "/fɔːl/"], [42, "feed", "fed", "fed", "먹이를 주다, 부양하다, (정보·에너지를) 공급하다", "A-B-B", "필수", "/fiːd/"], [43, "feel", "felt", "felt", "느끼다, (~한 기분이) 들다, 만져보다", "A-B-B", "필수", "/fiːl/"], [44, "fight", "fought", "fought", "싸우다, 맞서다, (목표를 위해) 투쟁하다", "A-B-B", "필수", "/faɪt/"], [45, "find", "found", "found", "찾다, 발견하다, (~라고) 알게 되다·생각하다", "A-B-B", "필수", "/faɪnd/"], [46, "fit", "fit", "fit", "(크기가) 맞다, 적합하다, 설치하다", "A-A-A", "필수", "/fɪt/"], [47, "flee", "fled", "fled", "달아나다, (위험에서) 도망치다, 피하다", "A-B-B", "중급", "/fliː/"], [48, "fling", "flung", "flung", "홱 내던지다, 내팽개치다, (몸을) 던지다", "A-B-B", "심화", "/flɪŋ/"], [49, "fly", "flew", "flown", "날다, 비행기로 가다, (시간이) 쏜살같이 흐르다", "A-B-C", "필수", "/flaɪ/"], [50, "forbid", "forbade", "forbidden", "금지하다, (~하지 못하게) 막다", "A-B-C", "중급", "/fərˈbɪd/"], [51, "forecast", "forecast", "forecast", "예측하다, (날씨·경제를) 예보하다", "A-A-A", "중급", "/ˈfɔːrkæst/"], [52, "foresee", "foresaw", "foreseen", "예견하다, (앞일을) 미리 내다보다", "A-B-C", "심화", "/fɔːrˈsiː/"], [53, "forget", "forgot", "forgotten", "잊다, 깜빡하다, 신경 쓰지 않다", "A-B-C", "필수", "/fərˈɡet/"], [54, "forgive", "forgave", "forgiven", "용서하다, (빚·잘못을) 탕감해 주다", "A-B-C", "필수", "/fərˈɡɪv/"], [55, "forsake", "forsook", "forsaken", "저버리다, (사람·습관을) 버리다, 포기하다", "A-B-C", "심화", "/fərˈseɪk/"], [56, "freeze", "froze", "frozen", "얼다, 얼리다, (놀라서) 꼼짝 못 하고 굳다", "A-B-C", "필수", "/friːz/"], [57, "get", "got", "got / gotten", "얻다, (~하게) 되다, 받다·도착하다·이해하다", "A-B-B", "필수", "/ɡet/"], [58, "give", "gave", "given", "주다, 건네다, (기회·영향을) 제공하다", "A-B-C", "필수", "/ɡɪv/"], [59, "go", "went", "gone", "가다, 떠나다, (일이) 진행되다", "A-B-C", "필수", "/ɡoʊ/"], [60, "grind", "ground", "ground", "갈다·빻다, (이를) 갈다, 혹사하다", "A-B-B", "중급", "/ɡraɪnd/"], [61, "grow", "grew", "grown", "자라다, 성장하다, (작물·수염을) 기르다", "A-B-C", "필수", "/ɡroʊ/"], [62, "hang", "hung", "hung", "걸다, 매달다, (교수형은 hanged)", "A-B-B", "필수", "/hæŋ/"], [63, "have", "had", "had", "가지다, 먹다·마시다, (경험·시간을) 보내다", "A-B-B", "필수", "/hæv/"], [64, "hear", "heard", "heard", "듣다, 들리다, (소식을) 전해 듣다", "A-B-B", "필수", "/hɪər/"], [65, "hide", "hid", "hidden", "숨기다, 숨다, (감정·사실을) 감추다", "A-B-C", "필수", "/haɪd/"], [66, "hit", "hit", "hit", "치다, 때리다, (목표·수치에) 도달하다", "A-A-A", "필수", "/hɪt/"], [67, "hold", "held", "held", "잡다·쥐다, 개최하다, (생각을) 품다·유지하다", "A-B-B", "필수", "/hoʊld/"], [68, "hurt", "hurt", "hurt", "다치게 하다, 아프다, (마음을) 상처 주다", "A-A-A", "필수", "/hɜːrt/"], [69, "keep", "kept", "kept", "유지하다, (약속·물건을) 지키다, 계속 ~하다", "A-B-B", "필수", "/kiːp/"], [70, "kneel", "knelt", "knelt", "무릎을 꿇다, 꿇어앉다", "A-B-B", "중급", "/niːl/"], [71, "knit", "knit", "knit", "뜨개질하다, (뼈·조직이) 아물다, 단단히 결합하다", "A-A-A", "중급", "/nɪt/"], [72, "know", "knew", "known", "알다, 알고 지내다, (~할 줄) 알다", "A-B-C", "필수", "/noʊ/"], [73, "lay", "laid", "laid", "눕히다, (물건을) 놓다, 알을 낳다 (타동사)", "A-B-B", "필수", "/leɪ/"], [74, "lead", "led", "led", "이끌다, 안내하다, (~한 결과로) 이어지다", "A-B-B", "필수", "/liːd/"], [75, "lean", "leant / leaned", "leant / leaned", "기대다, 몸을 기울이다, (의견이) 기울다", "A-B-B", "중급", "/liːn/"], [76, "leap", "leapt / leaped", "leapt / leaped", "껑충 뛰어오르다, 도약하다, (수치가) 급등하다", "A-B-B", "중급", "/liːp/"], [77, "learn", "learnt / learned", "learnt / learned", "배우다, 익히다, (사실을) 알게 되다", "A-B-B", "필수", "/lɜːrn/"], [78, "leave", "left", "left", "떠나다, 남기다, (~한 채로) 내버려두다", "A-B-B", "필수", "/liːv/"], [79, "lend", "lent", "lent", "빌려주다, (도움·분위기를) 더해 주다", "A-B-B", "필수", "/lend/"], [80, "let", "let", "let", "~하게 하다, 허락하다, (집을) 세놓다", "A-A-A", "필수", "/let/"], [81, "lie", "lay", "lain", "눕다, 놓여 있다 (거짓말은 lied)", "A-B-C", "필수", "/laɪ/"], [82, "light", "lit / lighted", "lit / lighted", "불을 켜다·붙이다, 환하게 비추다", "A-B-B", "필수", "/laɪt/"], [83, "lose", "lost", "lost", "잃어버리다, (경기에) 지다, (기회를) 놓치다", "A-B-B", "필수", "/luːz/"], [84, "make", "made", "made", "만들다, (~하게) 만들다, (돈을) 벌다", "A-B-B", "필수", "/meɪk/"], [85, "mean", "meant", "meant", "의미하다, 의도하다, 진심으로 말하다", "A-B-B", "필수", "/miːn/"], [86, "meet", "met", "met", "만나다, 마중 나가다, (조건·기대를) 충족하다", "A-B-B", "필수", "/miːt/"], [87, "mislead", "misled", "misled", "오도하다, 잘못 이끌다, 호도하다", "A-B-B", "중급", "/ˌmɪsˈliːd/"], [88, "misspell", "misspelt / misspelled", "misspelt / misspelled", "철자를 틀리다, 오자를 쓰다", "A-B-B", "심화", "/ˌmɪsˈspel/"], [89, "mistake", "mistook", "mistaken", "실수하다, 오해하다, (A를 B로) 착각하다", "A-B-C", "필수", "/mɪˈsteɪk/"], [90, "misunderstand", "misunderstood", "misunderstood", "오해하다, 잘못 이해하다", "A-B-B", "필수", "/ˌmɪsʌndərˈstænd/"], [91, "mow", "mowed", "mown / mowed", "잔디를 깎다, (풀을) 베다", "A-B-C", "심화", "/moʊ/"], [92, "offset", "offset", "offset", "상쇄하다, (손실을) 벌충하다·보완하다", "A-A-A", "심화", "/ˈɔːfset/"], [93, "outdo", "outdid", "outdone", "능가하다, ~보다 훨씬 잘하다, 한 수 앞서다", "A-B-C", "심화", "/ˌaʊtˈduː/"], [94, "outgrow", "outgrew", "outgrown", "~보다 더 커지다, (옷·습관에서) 벗어나다·졸업하다", "A-B-C", "심화", "/ˌaʊtˈɡroʊ/"], [95, "outrun", "outran", "outrun", "~보다 빨리 달리다, 앞지르다, (속도를) 능가하다", "A-B-A", "심화", "/ˌaʊtˈrʌn/"], [96, "overcome", "overcame", "overcome", "극복하다, 이겨내다, (감정이) 압도하다", "A-B-A", "필수", "/ˌoʊvərˈkʌm/"], [97, "overdo", "overdid", "overdone", "지나치게 하다, 과장하다, (고기를) 너무 익히다", "A-B-C", "중급", "/ˌoʊvərˈduː/"], [98, "overhear", "overheard", "overheard", "우연히 엿듣다, 본의 아니게 듣다", "A-B-B", "중급", "/ˌoʊvərˈhɪər/"], [99, "oversee", "oversaw", "overseen", "감독하다, 관리하다, 총괄하다", "A-B-C", "심화", "/ˌoʊvərˈsiː/"], [100, "overtake", "overtook", "overtaken", "(차를) 추월하다, 따라잡다, (재난이) 덮치다", "A-B-C", "중급", "/ˌoʊvərˈteɪk/"], [101, "overthrow", "overthrew", "overthrown", "(정권을) 타도하다, 전복시키다, 무너뜨리다", "A-B-C", "심화", "/ˌoʊvərˈθroʊ/"], [102, "partake", "partook", "partaken", "참여하다, (음식·기쁨을) 함께 나누다·먹다", "A-B-C", "심화", "/pɑːrˈteɪk/"], [103, "pay", "paid", "paid", "지불하다, (대가·관심을) 치르다·기울이다, 수지가 맞다", "A-B-B", "필수", "/peɪ/"], [104, "prove", "proved", "proven / proved", "증명하다, 입증하다, (~임이) 판명되다", "A-B-C", "필수", "/pruːv/"], [105, "put", "put", "put", "놓다, 두다, (말로) 표현하다", "A-A-A", "필수", "/pʊt/"], [106, "quit", "quit", "quit", "그만두다, (직장을) 사직하다, 포기하다", "A-A-A", "필수", "/kwɪt/"], [107, "read", "read [red]", "read [red]", "읽다, 해석하다 (과거·P.P. 발음 [red] 주의)", "A-A-A", "필수", "/riːd/"], [108, "rebuild", "rebuilt", "rebuilt", "재건하다, 다시 짓다, (신뢰를) 회복하다", "A-B-B", "중급", "/ˌriːˈbɪld/"], [109, "redo", "redid", "redone", "다시 하다, 새로 고치다, (방을) 리모델링하다", "A-B-C", "중급", "/ˌriːˈduː/"], [110, "repay", "repaid", "repaid", "(돈을) 갚다, (은혜에) 보답하다", "A-B-B", "중급", "/rɪˈpeɪ/"], [111, "retake", "retook", "retaken", "(시험을) 재응시하다, 다시 찍다, 되찾다", "A-B-C", "중급", "/ˌriːˈteɪk/"], [112, "rewrite", "rewrote", "rewritten", "다시 쓰다, 고쳐 쓰다, (역사를) 새로 쓰다", "A-B-C", "중급", "/ˌriːˈraɪt/"], [113, "rid", "rid", "rid", "제거하다, 없애다, (~에서) 벗어나게 하다", "A-A-A", "중급", "/rɪd/"], [114, "ride", "rode", "ridden", "(자전거·말·차를) 타다, 몰다", "A-B-C", "필수", "/raɪd/"], [115, "ring", "rang", "rung", "(벨이) 울리다, 전화를 걸다, 귓가에 맴돌다", "A-B-C", "필수", "/rɪŋ/"], [116, "rise", "rose", "risen", "(스스로) 오르다, 해가 뜨다, 일어나다", "A-B-C", "필수", "/raɪz/"], [117, "run", "ran", "run", "달리다, (사업·기계를) 운영하다, (액체가) 흐르다", "A-B-A", "필수", "/rʌn/"], [118, "saw", "sawed", "sawn / sawed", "톱질하다, 톱으로 켜다 (see 과거와 동형)", "A-B-C", "심화", "/sɔː/"], [119, "say", "said", "said", "말하다, (~라고) 적혀 있다·전하다", "A-B-B", "필수", "/seɪ/"], [120, "see", "saw", "seen", "보다, (이해해서) 알다, 만나다", "A-B-C", "필수", "/siː/"], [121, "seek", "sought", "sought", "찾다, (도움·목표를) 추구하다·구하다", "A-B-B", "필수", "/siːk/"], [122, "sell", "sold", "sold", "팔다, 판매하다, (물건이) 팔리다", "A-B-B", "필수", "/sel/"], [123, "send", "sent", "sent", "보내다, 발송하다, (~한 상태로) 만들다", "A-B-B", "필수", "/send/"], [124, "set", "set", "set", "놓다, 설정하다, (해가) 지다", "A-A-A", "필수", "/set/"], [125, "sew", "sewed", "sewn / sewed", "바느질하다, 꿰매다 (발음 [soʊ])", "A-B-C", "중급", "/soʊ/"], [126, "shake", "shook", "shaken", "흔들다, (몸을) 떨다, (충격으로) 뒤흔들다", "A-B-C", "필수", "/ʃeɪk/"], [127, "shave", "shaved", "shaven / shaved", "면도하다, (털을) 깎다, 얇게 깎아내다", "A-B-C", "중급", "/ʃeɪv/"], [128, "shear", "sheared", "shorn / sheared", "양털을 깎다, (가위로) 크게 자르다", "A-B-C", "심화", "/ʃɪər/"], [129, "shed", "shed", "shed", "(눈물·피·빛을) 흘리다, (털·껍질을) 벗다, 없애다", "A-A-A", "심화", "/ʃed/"], [130, "shine", "shone", "shone", "빛나다, 반짝이다, (빛을) 비추다", "A-B-B", "필수", "/ʃaɪn/"], [131, "shoot", "shot", "shot", "쏘다, (사진·영상을) 촬영하다, 쏜살같이 나가다", "A-B-B", "필수", "/ʃuːt/"], [132, "show", "showed", "shown / showed", "보여주다, 나타내다, (실력을) 증명하다", "A-B-C", "필수", "/ʃoʊ/"], [133, "shrink", "shrank", "shrunk", "줄어들다, 오그라들다, (겁먹어) 움츠러들다", "A-B-C", "중급", "/ʃrɪŋk/"], [134, "shut", "shut", "shut", "닫다, 잠그다, (가게·입을) 닫다", "A-A-A", "필수", "/ʃʌt/"], [135, "sing", "sang", "sung", "노래하다, (새가) 지저귀다", "A-B-C", "필수", "/sɪŋ/"], [136, "sink", "sank", "sunk", "가라앉다, 침몰하다, (기분·수치가) 푹 떨어지다", "A-B-C", "필수", "/sɪŋk/"], [137, "sit", "sat", "sat", "앉다, 앉히다, (시험에) 응시하다", "A-B-B", "필수", "/sɪt/"], [138, "slay", "slew", "slain", "죽이다·살해하다, (비유) 끝내주게 해내다·압도하다", "A-B-C", "심화", "/sleɪ/"], [139, "sleep", "slept", "slept", "자다, 잠을 자다, 숙박하다", "A-B-B", "필수", "/sliːp/"], [140, "slide", "slid", "slid", "미끄러지다, 슬며시 밀어 넣다, 하락하다", "A-B-B", "필수", "/slaɪd/"], [141, "sling", "slung", "slung", "휙 내던지다, (어깨에) 둘러메다, 매달다", "A-B-B", "심화", "/slɪŋ/"], [142, "slink", "slunk", "slunk", "살금살금 걷다, (부끄러워) 슬그머니 빠져나가다", "A-B-B", "심화", "/slɪŋk/"], [143, "slit", "slit", "slit", "길게 베다, 세로로 찢다·가르다", "A-A-A", "심화", "/slɪt/"], [144, "smell", "smelt / smelled", "smelt / smelled", "냄새 맡다, (~한 냄새가) 나다, (낌새를) 눈치채다", "A-B-B", "필수", "/smel/"], [145, "smite", "smote", "smitten", "세게 강타하다, (사랑·매력에) 푹 빠지게 하다", "A-B-C", "심화", "/smaɪt/"], [146, "sow", "sowed", "sown / sowed", "씨를 뿌리다, (불화·의심을) 심다 (발음 [soʊ])", "A-B-C", "심화", "/soʊ/"], [147, "speak", "spoke", "spoken", "(언어를) 말하다, 이야기하다, 연설하다", "A-B-C", "필수", "/spiːk/"], [148, "speed", "sped / speeded", "sped / speeded", "속도를 내다, 질주하다, 과속하다", "A-B-B", "중급", "/spiːd/"], [149, "spell", "spelt / spelled", "spelt / spelled", "철자를 쓰다, 철자를 말하다, (~을) 의미하다·초래하다", "A-B-B", "필수", "/spel/"], [150, "spend", "spent", "spent", "(돈·시간을) 쓰다, 소비하다, 보내다", "A-B-B", "필수", "/spend/"], [151, "spill", "spilt / spilled", "spilt / spilled", "(액체를) 쏟다, 흘리다, (비밀을) 누설하다", "A-B-B", "중급", "/spɪl/"], [152, "spin", "spun", "spun", "빙글빙글 돌다, 회전시키다, (실을) 잣다", "A-B-B", "중급", "/spɪn/"], [153, "spit", "spat / spit", "spat / spit", "침을 뱉다, 내뱉다, (비가) 흩뿌리다", "A-B-B", "중급", "/spɪt/"], [154, "split", "split", "split", "나누다, 쪼개다, (의견·관계가) 갈라지다", "A-A-A", "필수", "/splɪt/"], [155, "spoil", "spoilt / spoiled", "spoilt / spoiled", "망치다, (음식이) 상하다, (아이를) 버릇없게 키우다", "A-B-B", "중급", "/spɔɪl/"], [156, "spread", "spread", "spread", "펼치다, (소문·병이) 퍼지다, (버터를) 바르다", "A-A-A", "필수", "/spred/"], [157, "spring", "sprang", "sprung", "껑충 뛰어오르다, 용수철처럼 튀다, 갑자기 생기다", "A-B-C", "중급", "/sprɪŋ/"], [158, "stand", "stood", "stood", "서다, (고통을) 참다·견디다, (특정 입장에) 있다", "A-B-B", "필수", "/stænd/"], [159, "steal", "stole", "stolen", "훔치다, 도둑질하다, 몰래 움직이다", "A-B-C", "필수", "/stiːl/"], [160, "stick", "stuck", "stuck", "붙이다·달라붙다, 찌르다, (원칙을) 고수하다", "A-B-B", "필수", "/stɪk/"], [161, "sting", "stung", "stung", "(벌·가시가) 쏘다, 따끔하게 찌르다, 상처 주다", "A-B-B", "중급", "/stɪŋ/"], [162, "stink", "stank", "stunk", "악취가 나다, 역겹다, (구어) 형편없다", "A-B-C", "중급", "/stɪŋk/"], [163, "stride", "strode", "stridden", "성큼성큼 걷다, 큰 걸음으로 나아가다", "A-B-C", "심화", "/straɪd/"], [164, "strike", "struck", "struck", "치다·강타하다, 파업하다, (생각이) 문득 떠오르다", "A-B-B", "필수", "/straɪk/"], [165, "string", "strung", "strung", "실에 꿰다, 줄을 매다, 일렬로 잇다", "A-B-B", "심화", "/strɪŋ/"], [166, "strive", "strove", "striven", "애쓰다, 분투하다, (목표를 향해) 노력하다", "A-B-C", "심화", "/straɪv/"], [167, "swear", "swore", "sworn", "맹세하다, 단언하다, 욕설을 하다", "A-B-C", "필수", "/sweər/"], [168, "sweat", "sweat", "sweat", "땀을 흘리다, (구어) 진땀 빼다·걱정하다", "A-A-A", "중급", "/swet/"], [169, "sweep", "swept", "swept", "(빗자루로) 쓸다, 휩쓸다, 빠르게 지나가다", "A-B-B", "필수", "/swiːp/"], [170, "swell", "swelled", "swollen / swelled", "붓다, 부풀다, (수·규모가) 커지다", "A-B-C", "중급", "/swel/"], [171, "swim", "swam", "swum", "수영하다, 헤엄치다, (머리가) 어지럽다", "A-B-C", "필수", "/swɪm/"], [172, "swing", "swung", "swung", "흔들다, 그네를 타다, (방향·기분이) 확 바뀌다", "A-B-B", "중급", "/swɪŋ/"], [173, "take", "took", "taken", "가져가다·취하다, (시간이) 걸리다, (교통을) 타다", "A-B-C", "필수", "/teɪk/"], [174, "teach", "taught", "taught", "가르치다, 교육하다, 교훈을 주다", "A-B-B", "필수", "/tiːtʃ/"], [175, "tear", "tore", "torn", "찢다, 찢어지다, 질주하다 (발음 [teər])", "A-B-C", "필수", "/teər/"], [176, "tell", "told", "told", "(~에게) 말하다, 알려주다, 구별하다", "A-B-B", "필수", "/tel/"], [177, "think", "thought", "thought", "생각하다, (~라고) 여기다, 고민하다", "A-B-B", "필수", "/θɪŋk/"], [178, "thrive", "throve / thrived", "thriven / thrived", "번창하다, 잘 자라다, 승승장구하다", "A-B-C", "심화", "/θraɪv/"], [179, "throw", "threw", "thrown", "던지다, (파티를) 열다, (상대를) 당황시키다", "A-B-C", "필수", "/θroʊ/"], [180, "thrust", "thrust", "thrust", "세게 밀치다, 푹 찌르다, (책임을) 떠밀다", "A-A-A", "심화", "/θrʌst/"], [181, "tread", "trod", "trodden / trod", "밟다, 조심스레 걷다, 짓밟다", "A-B-C", "심화", "/tred/"], [182, "undergo", "underwent", "undergone", "(수술·변화·고통을) 겪다, 경험하다, 받다", "A-B-C", "필수", "/ˌʌndərˈɡoʊ/"], [183, "underlie", "underlay", "underlain", "기저를 이루다, (~의) 근본 원인이 되다", "A-B-C", "심화", "/ˌʌndərˈlaɪ/"], [184, "understand", "understood", "understood", "이해하다, 알아듣다, 파악하다", "A-B-B", "필수", "/ˌʌndərˈstænd/"], [185, "undertake", "undertook", "undertaken", "착수하다, (일·책임을) 떠맡다, 약속하다", "A-B-C", "중급", "/ˌʌndərˈteɪk/"], [186, "undo", "undid", "undone", "원상태로 돌리다, (매듭·단추를) 풀다, 망치다", "A-B-C", "중급", "/ʌnˈduː/"], [187, "uphold", "upheld", "upheld", "(법·원칙·판결을) 유지하다, 지지하다, 옹호하다", "A-B-B", "심화", "/ʌpˈhoʊld/"], [188, "upset", "upset", "upset", "속상하게 하다, 뒤엎다, (계획·속을) 망치다", "A-A-A", "필수", "/ʌpˈset/"], [189, "wake", "woke", "woken", "잠에서 깨다, 깨우다, 깨닫다", "A-B-C", "필수", "/weɪk/"], [190, "wear", "wore", "worn", "입다, 착용하다, (오래 써서) 닳다", "A-B-C", "필수", "/weər/"], [191, "weave", "wove", "woven", "(천·바구니를) 짜다, 엮다, 요리조리 빠져나가다", "A-B-C", "심화", "/wiːv/"], [192, "weep", "wept", "wept", "소리 없이 울다, 눈물을 흘리다, 애도하다", "A-B-B", "심화", "/wiːp/"], [193, "wet", "wet", "wet", "적시다, 젖게 하다", "A-A-A", "중급", "/wet/"], [194, "win", "won", "won", "이기다, 우승하다, (상·마음을) 얻다", "A-B-B", "필수", "/wɪn/"], [195, "wind", "wound", "wound", "감다, (길이) 구불구불하다 (발음 [waɪnd])", "A-B-B", "중급", "/waɪnd/"], [196, "withdraw", "withdrew", "withdrawn", "(돈을) 인출하다, 철수하다, (발언을) 철회하다", "A-B-C", "중급", "/wɪðˈdrɔː/"], [197, "withhold", "withheld", "withheld", "보류하다, (정보·돈을) 주지 않다, 억누르다", "A-B-B", "심화", "/wɪðˈhoʊld/"], [198, "withstand", "withstood", "withstood", "견뎌내다, (충격·압력을) 버티다·저항하다", "A-B-B", "중급", "/wɪðˈstænd/"], [199, "wring", "wrung", "wrung", "(빨래를) 비틀어 짜다, 억지로 끌어내다", "A-B-B", "심화", "/rɪŋ/"], [200, "write", "wrote", "written", "(글을) 쓰다, 작성하다, 편지를 보내다", "A-B-C", "필수", "/raɪt/"]];
+    const VERBS = RAW_VERBS.map(v => ({
+      id: v[0],
+      base: v[1],
+      past: v[2],
+      pp: v[3],
+      meaning: v[4],
+      pattern: v[5],
+      level: v[6],
+      ipa: v[7]
+    }));
+    const VERB_MAP = Object.fromEntries(VERBS.map(v => [v.id, v]));
+
+    /* =========================================================================
+       2. AUDIO & SOUND EFFECTS ENGINE (SINGLE-CHANNEL, FAST GAP, NO OVERLAP)
+       ========================================================================= */
+    let activeAudio = null;
+    let audioSession = 0;
+    const audioCache = new Map();
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playFx(type, combo = 1) {
+      if (!state.sfxOn) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === "ok") {
+          const baseFreq = Math.min(880, 523.25 + (combo - 1) * 35);
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(baseFreq, now);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.35, now + 0.14);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now);
+          osc.stop(now + 0.19);
+        } else if (type === "bad") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(175, now);
+          osc.frequency.linearRampToValueAtTime(125, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        } else if (type === "fanfare") {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = "triangle";
+            o.connect(g);
+            g.connect(ctx.destination);
+            const t = now + i * 0.08;
+            o.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.13, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+            o.start(t);
+            o.stop(t + 0.3);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function spawnFloatFx(text, x, y, color) {
+      const el = document.createElement("div");
+      el.className = "fx-float";
+      el.textContent = text;
+      el.style.left = (x || window.innerWidth / 2) + "px";
+      el.style.top = (y || window.innerHeight * 0.42) + "px";
+      if (color) el.style.color = color;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 900);
+    }
+
+    function stopSpeech() {
+      audioSession++;
+      if (activeAudio) {
+        try {
+          activeAudio.onended = null;
+          activeAudio.onerror = null;
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+        } catch (e) {}
+        activeAudio = null;
+      }
+      if (window.speechSynthesis) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function cleanWordForSpeech(raw) {
+      let w = String(raw || "").split("/")[0].trim();
+      w = w.replace(/\[.*?\]/g, "").trim();
+      return w;
+    }
+
+    function getAudioUrl(word, accent) {
+      const tl = accent === "UK" ? "en-GB" : "en-US";
+      return `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${tl}&q=${encodeURIComponent(word)}`;
+    }
+
+    function preloadWords(words) {
+      words.forEach(raw => {
+        const w = cleanWordForSpeech(raw);
+        if (!w) return;
+        const key = `${state.accent}:${w}`;
+        if (!audioCache.has(key)) {
+          const a = new Audio();
+          a.preload = "auto";
+          a.src = getAudioUrl(w, state.accent);
+          audioCache.set(key, a);
+        }
+      });
+    }
+
+    function speakSingle(rawWord, session) {
+      return new Promise(resolve => {
+        if (session !== audioSession) return resolve();
+        const word = cleanWordForSpeech(rawWord);
+        if (!word) return resolve();
+
+        const rate = state.rate || 1.0;
+        const url = getAudioUrl(word, state.accent);
+
+        const fallbackTts = () => {
+          if (session !== audioSession) return resolve();
+          if (!window.speechSynthesis) return resolve();
+          try {
+            const u = new SpeechSynthesisUtterance(word);
+            u.lang = state.accent === "UK" ? "en-GB" : "en-US";
+            u.rate = rate;
+            u.onend = () => resolve();
+            u.onerror = () => resolve();
+            window.speechSynthesis.speak(u);
+          } catch (e) {
+            resolve();
+          }
+        };
+
+        try {
+          const audio = new Audio(url);
+          audio.preload = "auto";
+          audio.playbackRate = rate;
+          activeAudio = audio;
+          let settled = false;
+          const finish = () => {
+            if (!settled) {
+              settled = true;
+              audio.onended = null;
+              audio.onerror = null;
+              if (activeAudio === audio) activeAudio = null;
+              resolve();
+            }
+          };
+          audio.onended = finish;
+          audio.onerror = () => {
+            if (!settled) {
+              settled = true;
+              audio.onended = null;
+              audio.onerror = null;
+              if (activeAudio === audio) activeAudio = null;
+              fallbackTts();
+            }
+          };
+          const p = audio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => {
+              if (!settled) {
+                settled = true;
+                audio.onended = null;
+                audio.onerror = null;
+                if (activeAudio === audio) activeAudio = null;
+                fallbackTts();
+              }
+            });
+          }
+          setTimeout(finish, 3200);
+        } catch (e) {
+          fallbackTts();
+        }
+      });
+    }
+
+    async function speakWord(rawWord) {
+      stopSpeech();
+      const s = audioSession;
+      await speakSingle(rawWord, s);
+    }
+
+    async function speakTriple(verb, gapMs = 45) {
+      stopSpeech();
+      const s = audioSession;
+      const parts = [verb.base, verb.past, verb.pp];
+      preloadWords(parts);
+      for (let i = 0; i < parts.length; i++) {
+        if (s !== audioSession) return;
+        await speakSingle(parts[i], s);
+        if (i < parts.length - 1 && s === audioSession) {
+          await new Promise(r => setTimeout(r, gapMs));
+        }
+      }
+    }
+
+    async function speakBatch(verbs) {
+      stopSpeech();
+      const s = audioSession;
+      verbs.forEach(v => preloadWords([v.base, v.past, v.pp]));
+      for (let idx = 0; idx < verbs.length; idx++) {
+        if (s !== audioSession) return;
+        const v = verbs[idx];
+        const parts = [v.base, v.past, v.pp];
+        for (let i = 0; i < parts.length; i++) {
+          if (s !== audioSession) return;
+          await speakSingle(parts[i], s);
+          if (i < parts.length - 1 && s === audioSession) {
+            await new Promise(r => setTimeout(r, 45));
+          }
+        }
+        if (idx < verbs.length - 1 && s === audioSession) {
+          await new Promise(r => setTimeout(r, 175));
+        }
+      }
+    }
+
+    /* =========================================================================
+       3. DUAL PERSISTENCE ENGINE (LOCALSTORAGE + INDEXEDDB + AUTO-RESUME)
+       ========================================================================= */
+    const STORAGE_KEY = "LCG_IRREGULAR_200_V3";
+    const IDB_NAME = "LCG_Verb200_DB";
+    const IDB_STORE = "appState";
+
+    function shuffleIds(ids) {
+      const arr = [...ids];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function defaultState() {
+      return {
+        tab: "mem",
+        accent: "US",
+        rate: 1.0,
+        sfxOn: true,
+        memCount: 5,
+        memTime: 60,
+        memCycleNum: 1,
+        memQueue: shuffleIds(VERBS.map(v => v.id)),
+        memDoneIds: [],
+        memWrongMap: {},
+        memReports: [],
+        memSession: null,
+        quizMode: "forms",
+        quizCycles: {
+          forms: {
+            cycleNum: 1,
+            queue: shuffleIds(VERBS.map(v => v.id)),
+            doneIds: [],
+            correct: 0,
+            wrong: 0,
+            combo: 0,
+            maxCombo: 0,
+            wrongIds: [],
+            wrongMap: {},
+            reports: [],
+            startedAt: Date.now(),
+            activeQ: null
+          },
+          meaning: {
+            cycleNum: 1,
+            queue: shuffleIds(VERBS.map(v => v.id)),
+            doneIds: [],
+            correct: 0,
+            wrong: 0,
+            combo: 0,
+            maxCombo: 0,
+            wrongIds: [],
+            wrongMap: {},
+            reports: [],
+            startedAt: Date.now(),
+            activeQ: null
+          }
+        },
+        repSub: "all",
+        dictQuery: "",
+        dictPattern: "ALL",
+        dictLevel: "ALL",
+        dictWrongOnly: false
+      };
+    }
+
+    let state = defaultState();
+
+    function normalizeState(raw) {
+      const base = defaultState();
+      if (!raw || typeof raw !== "object") return base;
+      const merged = Object.assign(base, raw);
+      merged.memCount = Math.min(5, Math.max(1, Number(merged.memCount) || 5));
+      if (merged.memTime === 300 || merged.memTime > 240) merged.memTime = 180;
+      if (merged.rate !== 1.0 && merged.rate !== 1.25) merged.rate = 1.0;
+      if (!Array.isArray(merged.memQueue) || merged.memQueue.length === 0) {
+        const doneSet = new Set(merged.memDoneIds || []);
+        const rem = VERBS.map(v => v.id).filter(id => !doneSet.has(id));
+        merged.memQueue = shuffleIds(rem.length ? rem : VERBS.map(v => v.id));
+      }
+      if (!merged.quizCycles || !merged.quizCycles.forms || !merged.quizCycles.meaning) {
+        merged.quizCycles = base.quizCycles;
+      }
+      return merged;
+    }
+
+    function idbSave(dataStr) {
+      try {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          req.result.createObjectStore(IDB_STORE);
+        };
+        req.onsuccess = () => {
+          const tx = req.result.transaction(IDB_STORE, "readwrite");
+          tx.objectStore(IDB_STORE).put(dataStr, STORAGE_KEY);
+        };
+      } catch (e) {}
+    }
+
+    function idbLoad() {
+      return new Promise(resolve => {
+        try {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            req.result.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = () => {
+            const tx = req.result.transaction(IDB_STORE, "readonly");
+            const g = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+            g.onsuccess = () => resolve(g.result || null);
+            g.onerror = () => resolve(null);
+          };
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+    }
+
+    function saveState() {
+      try {
+        const str = JSON.stringify(state);
+        localStorage.setItem(STORAGE_KEY, str);
+        idbSave(str);
+      } catch (e) {}
+    }
+
+    async function initStorage() {
+      let rawStr = null;
+      try {
+        rawStr = localStorage.getItem(STORAGE_KEY);
+      } catch (e) {}
+      if (!rawStr) {
+        rawStr = await idbLoad();
+      }
+      if (rawStr) {
+        try {
+          state = normalizeState(JSON.parse(rawStr));
+          if (state.memSession && (state.memSession.phase === "study" || state.memSession.phase === "test")) {
+            showToast("이전 학습 기록을 불러왔습니다");
+          }
+        } catch (e) {
+          state = defaultState();
+        }
+      }
+      ensureQuizQuestion(state.quizMode);
+      saveState();
+      render();
+      startStudyTickerIfNeeded();
+    }
+
+    /* =========================================================================
+       4. TOAST & TIMER TICKER
+       ========================================================================= */
+    let toastTimer = null;
+    function showToast(msg) {
+      const existing = document.querySelector(".toast");
+      if (existing) existing.remove();
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      document.body.appendChild(el);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.remove(), 2200);
+    }
+
+    let studyInterval = null;
+    function startStudyTickerIfNeeded() {
+      clearInterval(studyInterval);
+      if (state.tab === "mem" && state.memSession && state.memSession.phase === "study") {
+        studyInterval = setInterval(() => {
+          if (!state.memSession || state.memSession.phase !== "study") {
+            clearInterval(studyInterval);
+            return;
+          }
+          state.memSession.timeLeft = Math.max(0, state.memSession.timeLeft - 1);
+          saveState();
+          const badge = document.getElementById("study-timer-val");
+          if (badge) {
+            badge.textContent = formatSec(state.memSession.timeLeft);
+            if (state.memSession.timeLeft <= 10) badge.classList.add("urgent");
+          }
+          if (state.memSession.timeLeft <= 0) {
+            clearInterval(studyInterval);
+            goToTestPhase();
+          }
+        }, 1000);
+      }
+    }
+
+    function formatSec(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? "0" : ""}${r}`;
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.max(1, Math.round(ms / 1000));
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return m > 0 ? `${m}분 ${s}초` : `${s}초`;
+    }
+
+    function formatDate(ts) {
+      const d = new Date(ts);
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mi = String(d.getMinutes()).padStart(2, "0");
+      return `${mm}.${dd} ${hh}:${mi}`;
+    }
+
+    /* =========================================================================
+       5. MEMORIZATION & TYPING LOGIC
+       ========================================================================= */
+    function startMemorization(customIds = null, retryCycle = null) {
+      stopSpeech();
+      let batchIds = null;
+      let retryQueue = [];
+
+      if (customIds && customIds.length > 0) {
+        const take = Math.min(state.memCount, customIds.length);
+        batchIds = customIds.slice(0, take);
+        retryQueue = customIds.slice(take);
+      } else {
+        if (state.memQueue.length === 0) {
+          state.memQueue = shuffleIds(VERBS.map(v => v.id));
+        }
+        const takeCount = Math.min(state.memCount, state.memQueue.length);
+        batchIds = state.memQueue.slice(0, takeCount);
+      }
+
+      const inputs = {};
+      batchIds.forEach(id => {
+        inputs[id] = { past: "", pp: "" };
+        const v = VERB_MAP[id];
+        if (v) preloadWords([v.base, v.past, v.pp]);
+      });
+
+      state.memSession = {
+        phase: "study",
+        ids: batchIds,
+        timeLeft: state.memTime,
+        startedAt: Date.now(),
+        focusIdx: 0,
+        inputs,
+        resultData: null,
+        retryCycle,
+        retryQueue
+      };
+      saveState();
+      render();
+      startStudyTickerIfNeeded();
+    }
+
+    function goToTestPhase() {
+      stopSpeech();
+      clearInterval(studyInterval);
+      if (!state.memSession) return;
+      state.memSession.phase = "test";
+      state.memSession.focusIdx = 0;
+      saveState();
+      render();
+      setTimeout(() => {
+        const inp = document.getElementById("inp-past-0");
+        if (inp) inp.focus();
+      }, 60);
+    }
+
+    function checkSingleAnswer(userStr, expectedStr) {
+      const clean = s => String(s || "").toLowerCase().replace(/\[.*?\]/g, "").replace(/\s+/g, " ").trim();
+      const u = clean(userStr);
+      if (!u) return false;
+      const variants = String(expectedStr).split("/").map(x => clean(x));
+      if (variants.includes(u)) return true;
+      const fullNormalized = variants.join("/");
+      return u.replace(/\s*\/\s*/g, "/") === fullNormalized;
+    }
+
+    function gradeTestSession() {
+      const ses = state.memSession;
+      if (!ses || ses.phase !== "test") return;
+      stopSpeech();
+      clearInterval(studyInterval);
+
+      const results = ses.ids.map(id => {
+        const v = VERB_MAP[id];
+        const inp = ses.inputs[id] || { past: "", pp: "" };
+        const pastOk = checkSingleAnswer(inp.past, v.past);
+        const ppOk = checkSingleAnswer(inp.pp, v.pp);
+        const allOk = pastOk && ppOk;
+        return {
+          id,
+          userPast: inp.past.trim(),
+          userPp: inp.pp.trim(),
+          pastOk,
+          ppOk,
+          allOk
+        };
+      });
+
+      const correctCount = results.filter(r => r.allOk).length;
+      const wrongResults = results.filter(r => !r.allOk);
+
+      wrongResults.forEach(r => {
+        state.memWrongMap[r.id] = (state.memWrongMap[r.id] || 0) + 1;
+      });
+
+      let completedCycleReport = null;
+      if (!ses.retryCycle) {
+        const testedSet = new Set(ses.ids);
+        state.memQueue = state.memQueue.filter(id => !testedSet.has(id));
+        const doneSet = new Set(state.memDoneIds);
+        ses.ids.forEach(id => doneSet.add(id));
+        state.memDoneIds = Array.from(doneSet);
+
+        if (!state._currentMemCycleWrong) state._currentMemCycleWrong = [];
+        if (!state._currentMemCycleStart) state._currentMemCycleStart = ses.startedAt;
+        wrongResults.forEach(r => {
+          if (!state._currentMemCycleWrong.includes(r.id)) {
+            state._currentMemCycleWrong.push(r.id);
+          }
+        });
+
+        if (state.memDoneIds.length >= 200 || state.memQueue.length === 0) {
+          const wrongIds = [...state._currentMemCycleWrong];
+          const wrongRate = Math.round((wrongIds.length / 200) * 100);
+          completedCycleReport = {
+            cycleNum: state.memCycleNum,
+            finishedAt: Date.now(),
+            durationMs: Date.now() - (state._currentMemCycleStart || ses.startedAt),
+            total: 200,
+            wrongIds,
+            wrongRate
+          };
+          state.memReports.unshift(completedCycleReport);
+          state.memCycleNum += 1;
+          state.memDoneIds = [];
+          state.memQueue = shuffleIds(VERBS.map(v => v.id));
+          state._currentMemCycleWrong = [];
+          state._currentMemCycleStart = null;
+        }
+      }
+
+      ses.phase = "result";
+      ses.resultData = {
+        results,
+        correctCount,
+        totalCount: results.length,
+        durationMs: Date.now() - ses.startedAt,
+        completedCycleReport
+      };
+
+      if (completedCycleReport) {
+        playFx("fanfare");
+        showToast(`🎉 ${completedCycleReport.cycleNum}회차 200단어 완주! 오답률 ${completedCycleReport.wrongRate}%`);
+      } else if (wrongResults.length === 0) {
+        playFx("fanfare");
+        spawnFloatFx("PERFECT! 🎉", window.innerWidth / 2, window.innerHeight * 0.35, "#059669");
+      } else {
+        playFx("ok", 1);
+      }
+
+      saveState();
+      render();
+    }
+
+    function manualResetCycle() {
+      if (!confirm("현재 회차의 진행 진도를 초기화하고 200개 단어를 랜덤으로 다시 섞을까요?\n(완료된 이전 회차 리포트 기록은 유지됩니다)")) return;
+      stopSpeech();
+      clearInterval(studyInterval);
+      state.memDoneIds = [];
+      state.memQueue = shuffleIds(VERBS.map(v => v.id));
+      state._currentMemCycleWrong = [];
+      state._currentMemCycleStart = null;
+      state.memSession = null;
+      saveState();
+      render();
+      showToast("200개 단어가 랜덤으로 새로 섞였습니다");
+    }
+
+    /* =========================================================================
+       6. QUIZ LOGIC (2 MODES: FORMS & MEANING, 200-CYCLE + AUTO-RESUME)
+       ========================================================================= */
+    function generatePlausibleFormChoices(v) {
+      const correct = `${v.past} · ${v.pp}`;
+      const distractors = new Set();
+
+      const reg = v.base.endsWith("e") ? `${v.base}d` : `${v.base}ed`;
+      distractors.add(`${reg} · ${reg}`);
+
+      if (v.past !== v.pp) {
+        distractors.add(`${v.pp} · ${v.past}`);
+        distractors.add(`${v.past} · ${v.past}`);
+        distractors.add(`${v.pp} · ${v.pp}`);
+      } else {
+        distractors.add(`${v.past} · ${v.base}en`);
+        distractors.add(`${v.base} · ${v.past}`);
+      }
+
+      const samePat = VERBS.filter(x => x.id !== v.id && x.pattern === v.pattern);
+      for (let i = 0; i < 8 && distractors.size < 4; i++) {
+        const pick = samePat[Math.floor(Math.random() * samePat.length)];
+        if (pick) distractors.add(`${pick.past} · ${pick.pp}`);
+      }
+
+      const pool = Array.from(distractors).filter(x => x !== correct);
+      const picked = shuffleIds(pool).slice(0, 2);
+      return shuffleIds([correct, ...picked]).map(text => ({
+        text,
+        isCorrect: text === correct
+      }));
+    }
+
+    function generateMeaningChoices(v) {
+      const correct = v.meaning;
+      const coreWords = correct.split(/[,·()~\s]+/).filter(w => w.length >= 2);
+      let candidates = VERBS.filter(x => {
+        if (x.id === v.id || x.meaning === correct) return false;
+        return !coreWords.some(cw => x.meaning.includes(cw));
+      });
+      if (candidates.length < 2) {
+        candidates = VERBS.filter(x => x.id !== v.id && x.meaning !== correct);
+      }
+      const picked = shuffleIds(candidates).slice(0, 2).map(x => x.meaning);
+      return shuffleIds([correct, ...picked]).map(text => ({
+        text,
+        isCorrect: text === correct
+      }));
+    }
+
+    function ensureQuizQuestion(mode) {
+      const qc = state.quizCycles[mode];
+      if (!qc) return;
+      if (qc.activeQ && VERB_MAP[qc.activeQ.verbId]) return;
+
+      if (!qc.queue || qc.queue.length === 0) {
+        qc.queue = shuffleIds(VERBS.map(v => v.id));
+      }
+      const nextId = qc.queue[0];
+      const v = VERB_MAP[nextId];
+      const choices = mode === "forms" ? generatePlausibleFormChoices(v) : generateMeaningChoices(v);
+      qc.activeQ = {
+        verbId: nextId,
+        choices,
+        answeredIdx: null
+      };
+    }
+
+    function handleQuizAnswer(idx, event) {
+      const mode = state.quizMode;
+      const qc = state.quizCycles[mode];
+      if (!qc || !qc.activeQ || qc.activeQ.answeredIdx !== null) return;
+
+      qc.activeQ.answeredIdx = idx;
+      const chosen = qc.activeQ.choices[idx];
+      const v = VERB_MAP[qc.activeQ.verbId];
+
+      const rect = event && event.currentTarget ? event.currentTarget.getBoundingClientRect() : null;
+      const fxX = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const fxY = rect ? rect.top : window.innerHeight * 0.45;
+
+      if (chosen.isCorrect) {
+        qc.correct += 1;
+        qc.combo += 1;
+        if (qc.combo > qc.maxCombo) qc.maxCombo = qc.combo;
+        playFx("ok", qc.combo);
+        spawnFloatFx(qc.combo >= 3 ? `🔥 ${qc.combo} COMBO!` : "⭕ 정답!", fxX, fxY, "#059669");
+      } else {
+        qc.wrong += 1;
+        qc.combo = 0;
+        if (!qc.wrongIds.includes(v.id)) qc.wrongIds.push(v.id);
+        qc.wrongMap[v.id] = (qc.wrongMap[v.id] || 0) + 1;
+        playFx("bad");
+        spawnFloatFx("❌ 오답", fxX, fxY, "#e11d48");
+      }
+
+      speakTriple(v);
+      saveState();
+      render();
+    }
+
+    function nextQuizQuestion() {
+      stopSpeech();
+      const mode = state.quizMode;
+      const qc = state.quizCycles[mode];
+      if (!qc || !qc.activeQ) return;
+
+      const curId = qc.activeQ.verbId;
+      qc.queue = qc.queue.filter(id => id !== curId);
+      if (!qc.doneIds.includes(curId)) qc.doneIds.push(curId);
+      qc.activeQ = null;
+
+      if (qc.doneIds.length >= 200 || qc.queue.length === 0) {
+        const wrongIds = [...qc.wrongIds];
+        const wrongRate = Math.round((wrongIds.length / 200) * 100);
+        qc.reports.unshift({
+          cycleNum: qc.cycleNum,
+          finishedAt: Date.now(),
+          durationMs: Date.now() - (qc.startedAt || Date.now()),
+          total: 200,
+          correct: qc.correct,
+          wrong: qc.wrong,
+          wrongIds,
+          wrongRate
+        });
+        qc.cycleNum += 1;
+        qc.doneIds = [];
+        qc.queue = shuffleIds(VERBS.map(v => v.id));
+        qc.correct = 0;
+        qc.wrong = 0;
+        qc.combo = 0;
+        qc.wrongIds = [];
+        qc.startedAt = Date.now();
+        playFx("fanfare");
+        showToast(`🎉 ${qc.cycleNum - 1}회차 200단어 완주! 리포트에 기록되었습니다`);
+      }
+
+      ensureQuizQuestion(mode);
+      saveState();
+      render();
+    }
+
+    function startQuizRetry(mode, wrongIds) {
+      if (!wrongIds || wrongIds.length === 0) return;
+      const qc = state.quizCycles[mode];
+      qc.queue = shuffleIds([...wrongIds]);
+      qc.activeQ = null;
+      state.quizMode = mode;
+      state.tab = "quiz";
+      ensureQuizQuestion(mode);
+      saveState();
+      render();
+      showToast(`오답 ${wrongIds.length}개 집중 퀴즈를 시작합니다`);
+    }
+
+    /* =========================================================================
+       7. EXPORT / IMPORT BACKUP
+       ========================================================================= */
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `이창건_불규칙동사200_백업_${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("학습 데이터 백업 파일이 저장되었습니다");
+    }
+
+    function importBackupJson(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = normalizeState(parsed);
+          ensureQuizQuestion(state.quizMode);
+          saveState();
+          render();
+          showToast("백업 데이터가 성공적으로 복원되었습니다");
+        } catch (e) {
+          showToast("올바른 백업 파일이 아닙니다");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* =========================================================================
+       8. RENDERING VIEWS
+       ========================================================================= */
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getWordSizeClass(str) {
+      const len = String(str || "").length;
+      if (len >= 19) return "w-xl";
+      if (len >= 14) return "w-lg";
+      if (len >= 9) return "w-md";
+      return "";
+    }
+
+    function renderHeader() {
+      let cycleLabel = `${state.memCycleNum}회차`;
+      let doneCount = state.memDoneIds.length;
+      if (state.tab === "quiz") {
+        const qc = state.quizCycles[state.quizMode];
+        cycleLabel = `${qc.cycleNum}회차`;
+        doneCount = qc.doneIds.length;
+      }
+      const pct = Math.min(100, Math.round((doneCount / 200) * 100));
+
+      return `
+        <header class="topbar">
+          <div class="topbar-row">
+            <div class="brand-wrap">
+              <span class="brand-title">이창건의 불규칙동사 200 마스터</span>
+              <span class="cycle-pill">${cycleLabel}</span>
+            </div>
+            <div class="controls-row">
+              <button class="ctrl-btn ${state.sfxOn ? "active" : ""}" data-action="toggle-sfx" title="효과음">${state.sfxOn ? "🔔" : "🔕"}</button>
+              <button class="ctrl-btn" data-action="toggle-accent">${state.accent === "US" ? "🇺🇸 US" : "🇬🇧 UK"}</button>
+              <button class="ctrl-btn" data-action="toggle-rate">${state.rate.toFixed(state.rate === 1 ? 1 : 2)}x</button>
+              <button class="ctrl-btn active" data-action="test-sound" title="발음 테스트">🔊</button>
+            </div>
+          </div>
+          <div class="prog-row">
+            <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+            <span class="prog-label">${doneCount} / 200</span>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderMemSetup() {
+      const doneCount = state.memDoneIds.length;
+      const remCount = 200 - doneCount;
+      const nextBatch = Math.min(state.memCount, remCount || 200);
+      const presets = [
+        { label: "30초", val: 30 },
+        { label: "1분", val: 60 },
+        { label: "2분", val: 120 },
+        { label: "3분", val: 180 }
+      ];
+
+      return `
+        <div class="scroll-area">
+          <div class="hero-banner">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+              <div>
+                <div style="font-size:14px; font-weight:800; opacity:0.92;">✍️ 암기·타이핑 · ${state.memCycleNum}회차</div>
+                <div style="font-size:34px; font-weight:900; margin-top:4px; letter-spacing:-0.02em;">
+                  ${doneCount} <span style="font-size:20px; font-weight:700; opacity:0.85;">/ 200 단어</span>
+                </div>
+              </div>
+              <button data-action="manual-reset" style="background:rgba(255,255,255,0.2); border:1.5px solid rgba(255,255,255,0.45); color:#fff; padding:8px 13px; border-radius:11px; font-size:13px; font-weight:800;">
+                🔄 수동 초기화
+              </button>
+            </div>
+            <div style="height:7px; background:rgba(255,255,255,0.25); border-radius:999px; margin-top:14px; overflow:hidden;">
+              <div style="height:100%; width:${Math.round((doneCount/200)*100)}%; background:#ffffff; border-radius:999px;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="stepper-row">
+              <div>
+                <div class="setup-title">1회 암기 단어 수</div>
+                <div class="setup-sub">총 ${nextBatch * 3}개 단어 (원형·과거·과거분사)</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <button class="step-btn" data-action="count-dec" ${state.memCount <= 1 ? "disabled" : ""}>−</button>
+                <div class="step-val">${state.memCount}<span style="font-size:16px; color:var(--muted); margin-left:2px;">개</span></div>
+                <button class="step-btn" data-action="count-inc" ${state.memCount >= 5 ? "disabled" : ""}>+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <div class="setup-title">암기 타이머</div>
+              <div style="display:flex; align-items:center; gap:7px;">
+                <button class="ctrl-btn" data-action="time-dec">−10초</button>
+                <span style="font-size:24px; font-weight:900; color:var(--indigo); min-width:60px; text-align:center; font-variant-numeric:tabular-nums;">${formatSec(state.memTime)}</span>
+                <button class="ctrl-btn" data-action="time-inc">+10초</button>
+              </div>
+            </div>
+            <div class="preset-grid">
+              ${presets.map(p => `
+                <button class="preset-btn ${state.memTime === p.val ? "active" : ""}" data-action="set-time" data-val="${p.val}">${p.label}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <button class="btn-primary" data-action="start-mem">
+            🚀 암기 시작하기 (${nextBatch}개 · ${formatSec(state.memTime)})
+          </button>
+        </div>
+      `;
+    }
+
+    function renderMemStudy() {
+      const ses = state.memSession;
+      const verbs = ses.ids.map(id => VERB_MAP[id]);
+      const countCls = verbs.length >= 5 ? "count-5" : "";
+
+      return `
+        <div class="fixed-area">
+          <div class="mem-bar">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="ctrl-btn" data-action="abort-mem" style="width:36px; padding:0;">✕</button>
+              <span id="study-timer-val" class="timer-badge ${ses.timeLeft <= 10 ? "urgent" : ""}">${formatSec(ses.timeLeft)}</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="ctrl-btn" data-action="speak-all-study" style="height:38px; padding:0 12px; font-size:14px;">🔊 전체듣기</button>
+              <button class="btn-primary" data-action="go-test" style="width:auto; padding:9px 15px; font-size:14px; border-radius:11px; box-shadow:none;">시험 시작 →</button>
+            </div>
+          </div>
+
+          <div class="cards-deck ${countCls}">
+            ${verbs.map(v => `
+              <div class="verb-study-card">
+                <div class="vcard-top">
+                  <div class="vcard-meta">
+                    <span class="vcard-meaning">${esc(v.meaning)}</span>
+                    <span class="vcard-ipa">${esc(v.ipa)}</span>
+                    <span class="vcard-pat">${esc(v.pattern)}</span>
+                  </div>
+                  <button class="speak-mini" data-action="speak-triple" data-id="${v.id}">🔊</button>
+                </div>
+                <div class="forms-grid">
+                  <button class="form-box base" data-action="speak-one" data-word="${esc(v.base)}">
+                    <span class="form-lbl">원형</span>
+                    <span class="form-word ${getWordSizeClass(v.base)}">${esc(v.base)}</span>
+                  </button>
+                  <button class="form-box past" data-action="speak-one" data-word="${esc(v.past)}">
+                    <span class="form-lbl">과거</span>
+                    <span class="form-word ${getWordSizeClass(v.past)}">${esc(v.past)}</span>
+                  </button>
+                  <button class="form-box pp" data-action="speak-one" data-word="${esc(v.pp)}">
+                    <span class="form-lbl">과거분사</span>
+                    <span class="form-word ${getWordSizeClass(v.pp)}">${esc(v.pp)}</span>
+                  </button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMemTest() {
+      const ses = state.memSession;
+      const idx = Math.min(ses.ids.length - 1, Math.max(0, ses.focusIdx || 0));
+      const curId = ses.ids[idx];
+      const v = VERB_MAP[curId];
+      const curInp = ses.inputs[curId] || { past: "", pp: "" };
+      const isLast = idx === ses.ids.length - 1;
+
+      return `
+        <div class="test-stage">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <button class="ctrl-btn" data-action="back-to-study" style="height:38px; padding:0 12px; font-size:14px;">← 암기 다시보기</button>
+            <span style="font-size:16px; font-weight:900; color:var(--indigo);">${idx + 1} / ${ses.ids.length} 단어</span>
+          </div>
+
+          <div class="test-card">
+            <div class="test-base-row">
+              <div style="min-width:0; flex:1;">
+                <div style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;">
+                  <span class="test-base-word">${esc(v.base)}</span>
+                  <span style="font-size:15px; font-weight:800; color:var(--indigo);">${esc(v.ipa)}</span>
+                </div>
+                <div class="test-hint-text">${esc(v.meaning)}</div>
+              </div>
+              <button class="speak-mini" data-action="speak-one" data-word="${esc(v.base)}" style="width:42px; height:42px; font-size:19px;">🔊</button>
+            </div>
+
+            <div class="input-group">
+              <label class="input-lbl" for="inp-past-${idx}">과거형 (Past)</label>
+              <input id="inp-past-${idx}" class="verb-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                placeholder="과거형 입력" value="${esc(curInp.past)}" data-field="past" data-vid="${curId}" data-idx="${idx}" />
+            </div>
+
+            <div class="input-group" style="margin-bottom:14px;">
+              <label class="input-lbl" for="inp-pp-${idx}">과거분사 (P.P.)</label>
+              <input id="inp-pp-${idx}" class="verb-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"
+                placeholder="과거분사 입력" value="${esc(curInp.pp)}" data-field="pp" data-vid="${curId}" data-idx="${idx}" />
+            </div>
+
+            <div class="test-nav-row">
+              <button class="btn-secondary" data-action="test-prev" ${idx === 0 ? "disabled style='opacity:0.4;'" : ""} style="flex:1;">← 이전</button>
+              ${!isLast ? `
+                <button class="btn-primary" data-action="test-next" style="flex:2; padding:13px; font-size:16px;">다음 단어 →</button>
+              ` : `
+                <button id="btn-grade-now" class="btn-primary btn-emerald" data-action="grade-now" style="flex:2; padding:13px; font-size:17px;">✅ 채점하기</button>
+              `}
+            </div>
+          </div>
+
+          <div class="dot-strip">
+            ${ses.ids.map((id, i) => {
+              const d = ses.inputs[id] || {};
+              const filled = d.past && d.pp;
+              return `<button class="step-dot ${i === idx ? "active" : (filled ? "filled" : "")}" data-action="jump-test" data-idx="${i}"></button>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMemResult() {
+      const ses = state.memSession;
+      const rd = ses.resultData;
+      const hasMoreRetry = Array.isArray(ses.retryQueue) && ses.retryQueue.length > 0;
+      const countCls = rd.results.length >= 5 ? "count-5" : "";
+      const allPerfect = rd.correctCount === rd.totalCount;
+
+      return `
+        <div class="fixed-area">
+          <div class="mem-bar">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="ctrl-btn" data-action="go-mem-setup" style="width:36px; padding:0;" title="설정으로 이동">✕</button>
+              <span style="font-size:21px; font-weight:900; color:${allPerfect ? "var(--emerald)" : "var(--indigo)"}; font-variant-numeric:tabular-nums;">
+                ${rd.correctCount} / ${rd.totalCount} 정답
+              </span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="btn-primary" data-action="${hasMoreRetry ? "next-retry-batch" : "next-mem-batch"}" style="width:auto; padding:10px 18px; font-size:15px; border-radius:11px; box-shadow:none;">
+                계속하기
+              </button>
+            </div>
+          </div>
+
+          <div class="cards-deck ${countCls}">
+            ${rd.results.map(r => {
+              const v = VERB_MAP[r.id];
+              return `
+                <div class="verb-study-card" style="border-left:5px solid ${r.allOk ? "var(--emerald)" : "var(--rose)"};">
+                  <div class="vcard-top">
+                    <div class="vcard-meta">
+                      <span style="font-size:15px; flex-shrink:0;">${r.allOk ? "⭕" : "❌"}</span>
+                      <span class="vcard-meaning">${esc(v.meaning)}</span>
+                      <span class="vcard-ipa">${esc(v.ipa)}</span>
+                    </div>
+                    <button class="speak-mini" data-action="speak-triple" data-id="${v.id}" title="3단 전체 듣기">🔊</button>
+                  </div>
+                  <div class="forms-grid">
+                    <button class="form-box base" data-action="speak-one" data-word="${esc(v.base)}">
+                      <span class="form-lbl">원형</span>
+                      <span class="form-word ${getWordSizeClass(v.base)}">${esc(v.base)}</span>
+                    </button>
+                    <button class="form-box ${r.pastOk ? "" : "has-err"}" data-action="speak-one" data-word="${esc(v.past)}"
+                      style="background:${r.pastOk ? "#ecfdf5" : "#fff1f2"}; border-color:${r.pastOk ? "#6ee7b7" : "#fda4af"};">
+                      <span class="form-lbl">과거</span>
+                      <span class="form-word ${getWordSizeClass(v.past)}" style="color:${r.pastOk ? "#065f46" : "#be123c"};">${esc(v.past)}</span>
+                      ${!r.pastOk ? `<span class="form-sub-err">입력: ${esc(r.userPast || "미입력")}</span>` : ""}
+                    </button>
+                    <button class="form-box ${r.ppOk ? "" : "has-err"}" data-action="speak-one" data-word="${esc(v.pp)}"
+                      style="background:${r.ppOk ? "#ecfdf5" : "#fff1f2"}; border-color:${r.ppOk ? "#6ee7b7" : "#fda4af"};">
+                      <span class="form-lbl">과거분사</span>
+                      <span class="form-word ${getWordSizeClass(v.pp)}" style="color:${r.ppOk ? "#065f46" : "#be123c"};">${esc(v.pp)}</span>
+                      ${!r.ppOk ? `<span class="form-sub-err">입력: ${esc(r.userPp || "미입력")}</span>` : ""}
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMemTab() {
+      if (!state.memSession) return renderMemSetup();
+      if (state.memSession.phase === "study") return renderMemStudy();
+      if (state.memSession.phase === "test") return renderMemTest();
+      return renderMemResult();
+    }
+
+    function renderQuizTab() {
+      const mode = state.quizMode;
+      ensureQuizQuestion(mode);
+      const qc = state.quizCycles[mode];
+      const q = qc.activeQ;
+      const v = VERB_MAP[q.verbId];
+      const answered = q.answeredIdx !== null;
+
+      return `
+        <div class="scroll-area">
+          <div class="mode-switch">
+            <button class="mode-tab ${mode === "forms" ? "active" : ""}" data-action="set-quiz-mode" data-mode="forms">🎯 변화형 퀴즈</button>
+            <button class="mode-tab ${mode === "meaning" ? "active" : ""}" data-action="set-quiz-mode" data-mode="meaning">🇰🇷 한글 뜻 퀴즈</button>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#fff; border:1.5px solid var(--border); border-radius:14px; padding:10px 14px; margin-bottom:12px;">
+            <div style="display:flex; gap:12px; font-size:15px; font-weight:900;">
+              <span style="color:var(--emerald);">⭕ ${qc.correct}</span>
+              <span style="color:var(--rose);">❌ ${qc.wrong}</span>
+              ${qc.combo >= 2 ? `<span style="color:var(--amber);">🔥 ${qc.combo}연속</span>` : ""}
+            </div>
+            <span style="font-size:13px; font-weight:800; color:var(--muted);">${qc.cycleNum}회차 (${qc.doneIds.length}/200)</span>
+          </div>
+
+          <div class="quiz-prompt-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="vcard-pat" style="font-size:12px;">${mode === "forms" ? "원형을 보고 과거 · 과거분사 선택" : "3단 변화를 보고 알맞은 뜻 선택"}</span>
+              <button class="speak-mini" data-action="${answered ? "speak-triple" : "speak-one"}" data-id="${v.id}" data-word="${esc(v.base)}">🔊</button>
+            </div>
+
+            ${mode === "forms" ? `
+              <div class="quiz-main-word">${esc(v.base)}</div>
+              <div style="font-size:16px; font-weight:800; color:var(--indigo); margin-top:4px;">${esc(v.ipa)}</div>
+              <div style="font-size:17px; font-weight:800; color:var(--muted); margin-top:6px;">${esc(v.meaning)}</div>
+            ` : `
+              <div class="quiz-main-word" style="font-size:26px;">${esc(v.base)} · ${esc(v.past)} · ${esc(v.pp)}</div>
+              <div style="font-size:16px; font-weight:800; color:var(--indigo); margin-top:6px;">${esc(v.ipa)} · ${esc(v.pattern)}</div>
+            `}
+          </div>
+
+          <div>
+            ${q.choices.map((c, idx) => {
+              let cls = "quiz-choice-btn";
+              if (answered) {
+                if (c.isCorrect) cls += " correct";
+                else if (idx === q.answeredIdx) cls += " wrong";
+                else cls += " dim";
+              }
+              return `
+                <button class="${cls}" data-action="quiz-pick" data-idx="${idx}" ${answered ? "disabled" : ""}>
+                  ${esc(c.text)}
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          ${answered ? `
+            <div class="card" style="background:#f8fafc; margin-top:4px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <div style="font-size:16px; font-weight:900; color:var(--indigo);">${esc(v.base)} → ${esc(v.past)} → ${esc(v.pp)}</div>
+                  <div style="font-size:15px; font-weight:800; color:var(--text); margin-top:3px;">${esc(v.meaning)}</div>
+                </div>
+                <button class="speak-mini" data-action="speak-triple" data-id="${v.id}">🔊</button>
+              </div>
+              <button class="btn-primary" data-action="quiz-next" style="margin-top:12px;">다음 문제 →</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderReportTab() {
+      const sub = state.repSub;
+      const qForms = state.quizCycles.forms;
+      const qMean = state.quizCycles.meaning;
+
+      let totalCompletedCycles = state.memReports.length + qForms.reports.length + qMean.reports.length;
+      let combinedWrongMap = {};
+      if (sub === "all" || sub === "mem") {
+        Object.entries(state.memWrongMap).forEach(([id, cnt]) => {
+          combinedWrongMap[id] = (combinedWrongMap[id] || 0) + cnt;
+        });
+      }
+      if (sub === "all" || sub === "forms") {
+        Object.entries(qForms.wrongMap).forEach(([id, cnt]) => {
+          combinedWrongMap[id] = (combinedWrongMap[id] || 0) + cnt;
+        });
+      }
+      if (sub === "all" || sub === "meaning") {
+        Object.entries(qMean.wrongMap).forEach(([id, cnt]) => {
+          combinedWrongMap[id] = (combinedWrongMap[id] || 0) + cnt;
+        });
+      }
+
+      const topWrong = Object.entries(combinedWrongMap)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 5)
+        .map(([id, cnt]) => ({ v: VERB_MAP[Number(id)], cnt }))
+        .filter(x => x.v);
+
+      let reportsToShow = [];
+      if (sub === "all") {
+        reportsToShow = [
+          ...state.memReports.map(r => ({ ...r, kind: "mem", label: "✍️ 암기·타이핑" })),
+          ...qForms.reports.map(r => ({ ...r, kind: "forms", label: "🎯 변화형 퀴즈" })),
+          ...qMean.reports.map(r => ({ ...r, kind: "meaning", label: "🇰🇷 한글 뜻 퀴즈" }))
+        ].sort((a, b) => b.finishedAt - a.finishedAt);
+      } else if (sub === "mem") {
+        reportsToShow = state.memReports.map(r => ({ ...r, kind: "mem", label: "✍️ 암기·타이핑" }));
+      } else if (sub === "forms") {
+        reportsToShow = qForms.reports.map(r => ({ ...r, kind: "forms", label: "🎯 변화형 퀴즈" }));
+      } else {
+        reportsToShow = qMean.reports.map(r => ({ ...r, kind: "meaning", label: "🇰🇷 한글 뜻 퀴즈" }));
+      }
+
+      return `
+        <div class="scroll-area">
+          <div class="sub-tabs">
+            <button class="sub-tab ${sub === "all" ? "active" : ""}" data-action="set-rep-sub" data-sub="all">📊 전체</button>
+            <button class="sub-tab ${sub === "mem" ? "active" : ""}" data-action="set-rep-sub" data-sub="mem">✍️ 암기</button>
+            <button class="sub-tab ${sub === "forms" ? "active" : ""}" data-action="set-rep-sub" data-sub="forms">🎯 변화형</button>
+            <button class="sub-tab ${sub === "meaning" ? "active" : ""}" data-action="set-rep-sub" data-sub="meaning">🇰🇷 뜻퀴즈</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-num">${state.memCycleNum}회</div>
+              <div class="kpi-lbl">암기 진도 (${state.memDoneIds.length}/200)</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num">${qForms.cycleNum}회</div>
+              <div class="kpi-lbl">변화형 (${qForms.doneIds.length}/200)</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-num">${qMean.cycleNum}회</div>
+              <div class="kpi-lbl">뜻퀴즈 (${qMean.doneIds.length}/200)</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="font-size:17px; font-weight:900; margin-bottom:10px;">🔥 최다 오답 TOP 5</div>
+            ${topWrong.length === 0 ? `
+              <div style="font-size:14px; color:var(--muted); padding:8px 0;">아직 누적된 오답 기록이 없습니다.</div>
+            ` : topWrong.map(({ v, cnt }) => `
+              <div style="display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px solid #f1f5f9; gap:8px;">
+                <div style="min-width:0; flex:1;">
+                  <div style="font-size:16px; font-weight:900;">${esc(v.base)} · ${esc(v.past)} · ${esc(v.pp)}</div>
+                  <div style="font-size:13px; color:var(--muted); margin-top:2px;">${esc(v.meaning)}</div>
+                </div>
+                <span style="font-size:13px; font-weight:900; color:var(--rose); background:var(--rose-soft); padding:4px 9px; border-radius:999px;">${cnt}회 오답</span>
+                <button class="speak-mini" data-action="speak-triple" data-id="${v.id}">🔊</button>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card">
+            <div style="font-size:17px; font-weight:900; margin-bottom:10px;">📋 완주 회차 리포트 (${totalCompletedCycles}회 완주)</div>
+            ${reportsToShow.length === 0 ? `
+              <div style="font-size:14px; color:var(--muted); line-height:1.5;">
+                200단어 1회차를 완주하면 소요 시간, 오답률, 회차별 오답 재학습 버튼이 여기에 자동 기록됩니다.
+              </div>
+            ` : reportsToShow.map((r, idx) => `
+              <div style="padding:12px; border:1.5px solid var(--border); border-radius:14px; margin-bottom:10px; background:#f8fafc;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <span style="font-size:15px; font-weight:900; color:var(--indigo);">${r.label} · ${r.cycleNum}회차</span>
+                  <span style="font-size:13px; font-weight:700; color:var(--muted);">${formatDate(r.finishedAt)}</span>
+                </div>
+                <div style="display:flex; gap:12px; font-size:14px; font-weight:800; color:var(--text);">
+                  <span>⏱️ ${formatDuration(r.durationMs)}</span>
+                  <span>❌ 오답 ${r.wrongIds.length}개 (${r.wrongRate}%)</span>
+                </div>
+                ${r.wrongIds.length > 0 ? `
+                  <button class="btn-primary btn-amber" data-action="retry-report" data-kind="${r.kind}" data-idx="${idx}" style="margin-top:10px; padding:11px; font-size:14px;">
+                    🔥 ${r.cycleNum}회차 오답 ${r.wrongIds.length}개만 다시 풀기
+                  </button>
+                ` : `
+                  <div style="margin-top:8px; font-size:13px; font-weight:800; color:var(--emerald);">✨ 오답 0개 퍼펙트 완주!</div>
+                `}
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="card">
+            <div style="font-size:16px; font-weight:900; margin-bottom:8px;">💾 학습 데이터 백업 / 복원</div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn-secondary" data-action="export-backup" style="flex:1;">📤 백업 저장</button>
+              <label class="btn-secondary" style="flex:1; cursor:pointer;">
+                📥 백업 불러오기
+                <input type="file" accept=".json" id="import-file-inp" style="display:none;" />
+              </label>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDictTab() {
+      const q = state.dictQuery.trim().toLowerCase();
+      const allWrongIds = new Set([
+        ...Object.keys(state.memWrongMap).map(Number),
+        ...Object.keys(state.quizCycles.forms.wrongMap).map(Number),
+        ...Object.keys(state.quizCycles.meaning.wrongMap).map(Number)
+      ]);
+
+      const filtered = VERBS.filter(v => {
+        if (state.dictPattern !== "ALL" && v.pattern !== state.dictPattern) return false;
+        if (state.dictLevel !== "ALL" && v.level !== state.dictLevel) return false;
+        if (state.dictWrongOnly && !allWrongIds.has(v.id)) return false;
+        if (q) {
+          return v.base.toLowerCase().includes(q) ||
+                 v.past.toLowerCase().includes(q) ||
+                 v.pp.toLowerCase().includes(q) ||
+                 v.meaning.includes(q);
+        }
+        return true;
+      });
+
+      return `
+        <div class="scroll-area">
+          <input id="dict-search-inp" class="search-input" type="text" placeholder="영단어 또는 한글 뜻 검색 (예: go, 가다)..." value="${esc(state.dictQuery)}" />
+
+          <div class="chip-row">
+            ${["ALL", "A-A-A", "A-B-A", "A-B-B", "A-B-C"].map(p => `
+              <button class="filter-chip ${state.dictPattern === p ? "active" : ""}" data-action="dict-pat" data-val="${p}">${p === "ALL" ? "전체 유형" : p}</button>
+            `).join("")}
+            <button class="filter-chip ${state.dictWrongOnly ? "active" : ""}" data-action="dict-wrong" style="${state.dictWrongOnly ? "background:var(--rose); border-color:var(--rose);" : ""}">🔥 오답만 (${allWrongIds.size})</button>
+          </div>
+
+          <div class="chip-row">
+            ${["ALL", "필수", "중급", "심화"].map(l => `
+              <button class="filter-chip ${state.dictLevel === l ? "active" : ""}" data-action="dict-lvl" data-val="${l}">${l === "ALL" ? "전체 난이도" : l}</button>
+            `).join("")}
+            <span style="margin-left:auto; font-size:13px; font-weight:800; color:var(--muted); align-self:center;">${filtered.length}개</span>
+          </div>
+
+          ${filtered.map(v => `
+            <div class="card" style="padding:13px 15px; margin-bottom:9px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                <div style="min-width:0; flex:1;">
+                  <span style="font-size:13px; font-weight:800; color:var(--muted); margin-right:5px;">#${v.id}</span>
+                  <span style="font-size:16px; font-weight:900;">${esc(v.meaning)}</span>
+                  <span style="font-size:13px; font-weight:800; color:var(--indigo); margin-left:6px;">${esc(v.ipa)}</span>
+                </div>
+                <span class="vcard-pat">${esc(v.pattern)} · ${esc(v.level)}</span>
+                <button class="speak-mini" data-action="speak-triple" data-id="${v.id}">🔊</button>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="word-tap-chip" data-action="speak-one" data-word="${esc(v.base)}">
+                  <span class="chip-word ${getWordSizeClass(v.base)}" style="color:var(--indigo);">${esc(v.base)}</span>
+                </button>
+                <button class="word-tap-chip" data-action="speak-one" data-word="${esc(v.past)}">
+                  <span class="chip-word ${getWordSizeClass(v.past)}">${esc(v.past)}</span>
+                </button>
+                <button class="word-tap-chip" data-action="speak-one" data-word="${esc(v.pp)}">
+                  <span class="chip-word ${getWordSizeClass(v.pp)}">${esc(v.pp)}</span>
+                </button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderBottomNav() {
+      const tabs = [
+        { id: "mem", icon: "✍️", label: "암기·타이핑" },
+        { id: "quiz", icon: "⚡", label: "퀴즈" },
+        { id: "report", icon: "📊", label: "리포트" },
+        { id: "dict", icon: "📖", label: "단어장" }
+      ];
+      return `
+        <nav class="bottom-nav">
+          ${tabs.map(t => `
+            <button class="nav-btn ${state.tab === t.id ? "active" : ""}" data-action="set-tab" data-tab="${t.id}">
+              <span class="nav-icon">${t.icon}</span>
+              <span class="nav-label">${t.label}</span>
+            </button>
+          `).join("")}
+        </nav>
+      `;
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      let mainHtml = "";
+      if (state.tab === "mem") mainHtml = renderMemTab();
+      else if (state.tab === "quiz") mainHtml = renderQuizTab();
+      else if (state.tab === "report") mainHtml = renderReportTab();
+      else mainHtml = renderDictTab();
+
+      app.innerHTML = `
+        ${renderHeader()}
+        <main class="main-view">${mainHtml}</main>
+        ${renderBottomNav()}
+      `;
+      bindDynamicInputs();
+    }
+
+    /* =========================================================================
+       9. EVENT DELEGATION & INPUT BINDINGS
+       ========================================================================= */
+    function bindDynamicInputs() {
+      document.querySelectorAll(".verb-input").forEach(inp => {
+        inp.addEventListener("input", e => {
+          const vid = Number(e.target.dataset.vid);
+          const field = e.target.dataset.field;
+          if (state.memSession && state.memSession.inputs[vid]) {
+            state.memSession.inputs[vid][field] = e.target.value;
+            saveState();
+          }
+        });
+        inp.addEventListener("keydown", e => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            const field = e.target.dataset.field;
+            const idx = Number(e.target.dataset.idx);
+            if (field === "past") {
+              const ppInp = document.getElementById(`inp-pp-${idx}`);
+              if (ppInp) ppInp.focus();
+            } else if (field === "pp") {
+              if (idx < state.memSession.ids.length - 1) {
+                state.memSession.focusIdx = idx + 1;
+                saveState();
+                render();
+                setTimeout(() => {
+                  const nextPast = document.getElementById(`inp-past-${idx + 1}`);
+                  if (nextPast) nextPast.focus();
+                }, 40);
+              } else {
+                gradeTestSession();
+              }
+            }
+          }
+        });
+      });
+
+      const gradeBtn = document.getElementById("btn-grade-now");
+      if (gradeBtn) {
+        gradeBtn.addEventListener("pointerdown", e => {
+          e.preventDefault();
+          gradeTestSession();
+        });
+      }
+
+      const dictInp = document.getElementById("dict-search-inp");
+      if (dictInp) {
+        dictInp.addEventListener("input", e => {
+          const pos = e.target.selectionStart;
+          state.dictQuery = e.target.value;
+          saveState();
+          render();
+          const reInp = document.getElementById("dict-search-inp");
+          if (reInp) {
+            reInp.focus();
+            reInp.setSelectionRange(pos, pos);
+          }
+        });
+      }
+
+      const impInp = document.getElementById("import-file-inp");
+      if (impInp) {
+        impInp.addEventListener("change", e => {
+          if (e.target.files && e.target.files[0]) {
+            importBackupJson(e.target.files[0]);
+          }
+        });
+      }
+    }
+
+    document.addEventListener("click", e => {
+      const target = e.target.closest("[data-action]");
+      if (!target) return;
+      const act = target.dataset.action;
+
+      if (act === "toggle-sfx") {
+        state.sfxOn = !state.sfxOn;
+        saveState();
+        render();
+      } else if (act === "toggle-accent") {
+        state.accent = state.accent === "US" ? "UK" : "US";
+        audioCache.clear();
+        saveState();
+        render();
+        showToast(state.accent === "US" ? "미국식(US) 발음 설정" : "영국식(UK) 발음 설정");
+      } else if (act === "toggle-rate") {
+        state.rate = state.rate === 1.0 ? 1.25 : 1.0;
+        saveState();
+        render();
+        showToast(`발음 속도 ${state.rate}x`);
+      } else if (act === "test-sound") {
+        speakWord("begin");
+        showToast("발음 테스트 재생 중...");
+      } else if (act === "set-tab") {
+        stopSpeech();
+        state.tab = target.dataset.tab;
+        saveState();
+        render();
+        startStudyTickerIfNeeded();
+      } else if (act === "count-dec") {
+        if (state.memCount > 1) {
+          state.memCount -= 1;
+          saveState();
+          render();
+        }
+      } else if (act === "count-inc") {
+        if (state.memCount < 5) {
+          state.memCount += 1;
+          saveState();
+          render();
+        }
+      } else if (act === "time-dec") {
+        state.memTime = Math.max(20, state.memTime - 10);
+        saveState();
+        render();
+      } else if (act === "time-inc") {
+        state.memTime = Math.min(240, state.memTime + 10);
+        saveState();
+        render();
+      } else if (act === "set-time") {
+        state.memTime = Number(target.dataset.val);
+        saveState();
+        render();
+      } else if (act === "start-mem") {
+        startMemorization();
+      } else if (act === "manual-reset") {
+        manualResetCycle();
+      } else if (act === "abort-mem") {
+        stopSpeech();
+        clearInterval(studyInterval);
+        state.memSession = null;
+        saveState();
+        render();
+      } else if (act === "speak-all-study") {
+        if (state.memSession) {
+          speakBatch(state.memSession.ids.map(id => VERB_MAP[id]));
+        }
+      } else if (act === "speak-triple") {
+        const v = VERB_MAP[Number(target.dataset.id)];
+        if (v) speakTriple(v);
+      } else if (act === "speak-one") {
+        speakWord(target.dataset.word);
+      } else if (act === "go-test") {
+        goToTestPhase();
+      } else if (act === "back-to-study") {
+        if (state.memSession) {
+          state.memSession.phase = "study";
+          if (state.memSession.timeLeft <= 0) state.memSession.timeLeft = state.memTime;
+          saveState();
+          render();
+          startStudyTickerIfNeeded();
+        }
+      } else if (act === "test-prev") {
+        if (state.memSession && state.memSession.focusIdx > 0) {
+          state.memSession.focusIdx -= 1;
+          saveState();
+          render();
+          setTimeout(() => {
+            const inp = document.getElementById(`inp-past-${state.memSession.focusIdx}`);
+            if (inp) inp.focus();
+          }, 40);
+        }
+      } else if (act === "test-next") {
+        if (state.memSession && state.memSession.focusIdx < state.memSession.ids.length - 1) {
+          state.memSession.focusIdx += 1;
+          saveState();
+          render();
+          setTimeout(() => {
+            const inp = document.getElementById(`inp-past-${state.memSession.focusIdx}`);
+            if (inp) inp.focus();
+          }, 40);
+        }
+      } else if (act === "jump-test") {
+        if (state.memSession) {
+          state.memSession.focusIdx = Number(target.dataset.idx);
+          saveState();
+          render();
+        }
+      } else if (act === "grade-now") {
+        gradeTestSession();
+      } else if (act === "retry-session-wrong") {
+        if (state.memSession && state.memSession.resultData) {
+          const wrongIds = state.memSession.resultData.results.filter(r => !r.allOk).map(r => r.id);
+          const pendingRetry = state.memSession.retryQueue || [];
+          startMemorization([...wrongIds, ...pendingRetry], true);
+        }
+      } else if (act === "next-retry-batch") {
+        if (state.memSession && Array.isArray(state.memSession.retryQueue) && state.memSession.retryQueue.length > 0) {
+          startMemorization([...state.memSession.retryQueue], true);
+        }
+      } else if (act === "next-mem-batch") {
+        startMemorization();
+      } else if (act === "go-mem-setup") {
+        stopSpeech();
+        clearInterval(studyInterval);
+        state.memSession = null;
+        saveState();
+        render();
+      } else if (act === "set-quiz-mode") {
+        stopSpeech();
+        state.quizMode = target.dataset.mode;
+        ensureQuizQuestion(state.quizMode);
+        saveState();
+        render();
+      } else if (act === "quiz-pick") {
+        handleQuizAnswer(Number(target.dataset.idx), e);
+      } else if (act === "quiz-next") {
+        nextQuizQuestion();
+      } else if (act === "set-rep-sub") {
+        state.repSub = target.dataset.sub;
+        saveState();
+        render();
+      } else if (act === "retry-report") {
+        const kind = target.dataset.kind;
+        const idx = Number(target.dataset.idx);
+        let list = [];
+        if (state.repSub === "all") {
+          list = [
+            ...state.memReports.map(r => ({ ...r, kind: "mem" })),
+            ...state.quizCycles.forms.reports.map(r => ({ ...r, kind: "forms" })),
+            ...state.quizCycles.meaning.reports.map(r => ({ ...r, kind: "meaning" }))
+          ].sort((a, b) => b.finishedAt - a.finishedAt);
+        } else if (state.repSub === "mem") list = state.memReports;
+        else if (state.repSub === "forms") list = state.quizCycles.forms.reports;
+        else list = state.quizCycles.meaning.reports;
+
+        const rep = list[idx];
+        if (rep && rep.wrongIds && rep.wrongIds.length > 0) {
+          if (kind === "mem") {
+            state.tab = "mem";
+            startMemorization([...rep.wrongIds], true);
+          } else {
+            startQuizRetry(kind, rep.wrongIds);
+          }
+        }
+      } else if (act === "export-backup") {
+        exportBackupJson();
+      } else if (act === "dict-pat") {
+        state.dictPattern = target.dataset.val;
+        saveState();
+        render();
+      } else if (act === "dict-lvl") {
+        state.dictLevel = target.dataset.val;
+        saveState();
+        render();
+      } else if (act === "dict-wrong") {
+        state.dictWrongOnly = !state.dictWrongOnly;
+        saveState();
+        render();
+      }
+    });
+
+    // Boot
+    initStorage();
+  })();
+  </script>
+</body>
+</html>
