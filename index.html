@@ -2124,13 +2124,24 @@
       const rd = ses.resultData;
       const wrongIds = rd.results.filter(r => !r.allOk).map(r => r.id);
       const hasMoreRetry = Array.isArray(ses.retryQueue) && ses.retryQueue.length > 0;
+      const nextCount = Math.min(state.memCount, state.memQueue.length || 200);
+      const bannerAccentColor = wrongIds.length === 0 ? "#047857" : "#3730a3";
 
       return `
         <div class="scroll-area">
           <div class="hero-banner" style="background:${wrongIds.length === 0 ? "linear-gradient(135deg,#059669,#047857)" : "linear-gradient(135deg,#4f46e5,#3730a3)"};">
-            <div style="font-size:14px; font-weight:800; opacity:0.9;">채점 결과 · 소요시간 ${formatDuration(rd.durationMs)}</div>
-            <div style="font-size:32px; font-weight:900; margin-top:4px;">
-              ${rd.correctCount} / ${rd.totalCount} 정답
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <div style="min-width:0;">
+                <div style="font-size:13px; font-weight:800; opacity:0.92;">채점 결과 · 소요시간 ${formatDuration(rd.durationMs)}</div>
+                <div style="font-size:30px; font-weight:900; margin-top:4px; letter-spacing:-0.02em; white-space:nowrap;">
+                  ${rd.correctCount} / ${rd.totalCount} 정답
+                </div>
+              </div>
+              <button data-action="${hasMoreRetry ? "next-retry-batch" : "next-mem-batch"}"
+                style="flex-shrink:0; background:#ffffff; color:${bannerAccentColor}; padding:12px 15px; border-radius:14px; font-size:15px; font-weight:900; box-shadow:0 4px 12px rgba(0,0,0,0.18); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; line-height:1.2; white-space:nowrap;">
+                <span>계속 암기하기 ➡️</span>
+                <span style="font-size:11px; font-weight:800; opacity:0.82;">${hasMoreRetry ? `남은 오답 ${ses.retryQueue.length}개` : `${nextCount}개 · ${formatSec(state.memTime)}`}</span>
+              </button>
             </div>
             ${rd.completedCycleReport ? `
               <div style="margin-top:10px; padding:10px 12px; background:rgba(255,255,255,0.18); border-radius:12px; font-size:14px; font-weight:800;">
@@ -2138,6 +2149,12 @@
               </div>
             ` : ""}
           </div>
+
+          ${wrongIds.length > 0 ? `
+            <button class="btn-primary btn-amber" data-action="retry-session-wrong" style="margin-bottom:12px; padding:13px; font-size:15px;">
+              🔥 방금 틀린 ${wrongIds.length}개만 다시 암기하기
+            </button>
+          ` : ""}
 
           ${rd.results.map(r => {
             const v = VERB_MAP[r.id];
@@ -2171,21 +2188,10 @@
             `;
           }).join("")}
 
-          <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
-            ${wrongIds.length > 0 ? `
-              <button class="btn-primary btn-amber" data-action="retry-session-wrong">
-                🔥 방금 틀린 ${wrongIds.length}개만 다시 암기하기
-              </button>
-            ` : ""}
-            ${hasMoreRetry ? `
-              <button class="btn-primary" data-action="next-retry-batch">
-                ➡️ 남은 회차 오답 계속 암기하기 (${ses.retryQueue.length}개 남음)
-              </button>
-            ` : `
-              <button class="btn-primary" data-action="next-mem-batch">
-                ➡️ 다음 단어 계속 암기하기 (${state.memDoneIds.length}/200 완료)
-              </button>
-            `}
+          <div style="margin-top:8px;">
+            <button class="btn-secondary" data-action="go-mem-setup" style="width:100%; padding:13px; font-size:14px; color:var(--muted);">
+              ⚙️ 단어 수 · 타이머 설정 변경하기
+            </button>
           </div>
         </div>
       `;
@@ -2689,7 +2695,10 @@
           startMemorization([...state.memSession.retryQueue], true);
         }
       } else if (act === "next-mem-batch") {
+        startMemorization();
+      } else if (act === "go-mem-setup") {
         stopSpeech();
+        clearInterval(studyInterval);
         state.memSession = null;
         saveState();
         render();
