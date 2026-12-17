@@ -780,10 +780,78 @@
       background: #ffffff;
       border: 2px solid var(--border);
       border-radius: 20px;
-      padding: 16px 14px;
+      padding: 14px 14px 16px;
       text-align: center;
       margin-bottom: 10px;
       box-shadow: var(--shadow-md);
+    }
+    .quiz-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      min-height: 36px;
+    }
+    .quiz-top-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-left: auto;
+    }
+    .hide-toggle-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      border: 1.5px solid var(--border);
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .hide-toggle-btn.on {
+      background: #1e293b;
+      border-color: #0f172a;
+      color: #ffffff;
+    }
+    .quiz-next-inline {
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #4f46e5, #4338ca);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 3px 10px rgba(79, 70, 229, 0.30);
+      animation: popIn 0.18s ease-out;
+      white-space: nowrap;
+    }
+    .quiz-hidden-cover {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-width: 190px;
+      min-height: 58px;
+      padding: 10px 20px;
+      border-radius: 14px;
+      background: #eef2ff;
+      border: 2px dashed #818cf8;
+      color: var(--indigo);
+      font-size: 16px;
+      font-weight: 900;
+      margin: 2px auto 4px;
+    }
+    .quiz-hidden-cover:active {
+      background: #e0e7ff;
     }
     .quiz-main-word {
       font-size: 29px;
@@ -1157,7 +1225,22 @@
         font-size: 17px;
       }
       .quiz-prompt-card {
-        padding: 26px 20px;
+        padding: 20px 20px 24px;
+      }
+      .hide-toggle-btn {
+        height: 40px;
+        padding: 0 14px;
+        font-size: 15px;
+      }
+      .quiz-next-inline {
+        height: 40px;
+        padding: 0 18px;
+        font-size: 16px;
+      }
+      .quiz-hidden-cover {
+        min-width: 240px;
+        min-height: 68px;
+        font-size: 18px;
       }
       .quiz-main-word {
         font-size: 36px;
@@ -1209,6 +1292,8 @@
       ipa: v[7]
     }));
     const VERB_MAP = Object.fromEntries(VERBS.map(v => [v.id, v]));
+    const FORM_DISTRACTORS = {"1": ["abided · abided", "abode · abiden", "abade · abode", "abode · aboden"], "2": ["arose · arose", "arisen · arose", "arised · arised", "aroused · aroused"], "3": ["awoke · awoke", "awoken · awoke", "awaked · awaked", "awoke · awaked"], "4": ["was · was", "were · were", "been · was", "beed · been"], "5": ["bore · bore", "beared · beared", "born · bore", "bared · borne"], "6": ["beat · beat", "beated · beated", "bet · beaten", "bitten · beaten"], "7": ["became · became", "become · became", "becomed · becomed", "became · becomen"], "8": ["begun · began", "began · began", "begun · begun", "beginned · beginned"], "9": ["bended · bended", "bend · bent", "bant · bunt", "bent · benden"], "10": ["betted · betted", "bat · bet", "bet · betten", "bet · betted"], "11": ["bidded · bidded", "bade · bid", "bid · bidden", "bad · bud"], "12": ["binded · binded", "bound · bounden", "band · bund", "bind · bound"], "13": ["bit · bit", "bitten · bit", "bited · bited", "beat · beaten"], "14": ["bleeded · bleeded", "bled · bleeden", "blead · blead", "bleed · bled"], "15": ["blew · blew", "blown · blew", "blowed · blowed", "blew · blowed"], "16": ["broke · broke", "broken · broke", "breaked · breaked", "broked · broken"], "17": ["breeded · breeded", "bred · breeden", "bread · bread", "breed · bred"], "18": ["brang · brung", "bought · bought", "bringed · bringed", "brought · broughten"], "19": ["broadcasted · broadcasted", "broadcast · broadcasten", "broadcost · broadcost", "broadcasted · broadcast"], "20": ["builded · builded", "built · builden", "bild · built", "build · built"], "21": ["burn · burn", "burnd · burnd", "burnt · burnen", "brent · brent"], "22": ["bursted · bursted", "burst · bursten", "barst · burst", "burst · bursted"], "23": ["brought · brought", "buyed · buyed", "baught · baught", "bought · boughten"], "24": ["casted · casted", "cast · casten", "cost · cost", "cast · casted"], "25": ["catched · catched", "taught · taught", "cought · cought", "caught · caughten"], "26": ["chose · chose", "chosen · chose", "choosed · choosed", "chosed · chosen"], "27": ["clang · clung", "clinged · clinged", "clung · clungen", "clang · clang"], "28": ["came · came", "come · came", "comed · comed", "came · comen"], "29": ["costed · costed", "cast · cast", "cost · costen", "cost · costed"], "30": ["creeped · creeped", "crept · creepen", "crapt · crapt", "creep · crept"], "31": ["cutted · cutted", "cut · cutten", "cat · cut", "cut · cutted"], "32": ["dealed · dealed", "delt · delt", "dealt · dealen", "deal · dealt"], "33": ["dag · dug", "digged · digged", "dug · duggen", "dag · dag"], "34": ["did · did", "done · did", "doed · doed", "did · doed"], "35": ["drew · drew", "drawn · drew", "drawed · drawed", "drew · drawed"], "36": ["dream · dream", "drempt · drempt", "dreamt · dreamen", "dram · drum"], "37": ["drunk · drank", "drank · drank", "drunk · drunk", "drinked · drinked"], "38": ["drove · drove", "driven · drove", "drived · drived", "droven · driven"], "39": ["dwelled · dwelled", "dwelt · dwellen", "dwall · dwull", "dwell · dwelt"], "40": ["ate · ate", "eaten · ate", "eated · eated", "ate · ated"], "41": ["felt · felt", "fell · fell", "fallen · fell", "falled · falled"], "42": ["feeded · feeded", "fed · feeden", "faded · faded", "feed · fed"], "43": ["fell · fallen", "feeled · feeled", "fell · fell", "felt · felten"], "44": ["fighted · fighted", "faught · faught", "fought · foughten", "fought · fighten"], "45": ["finded · finded", "fined · fined", "fand · fund", "found · founden"], "46": ["fitted · fitted", "fat · fit", "fit · fitten", "fit · fitted"], "47": ["fleed · fleed", "flew · flown", "fled · fleen", "flee · fled"], "48": ["flang · flung", "flinged · flinged", "flung · flungen", "flang · flang"], "49": ["flied · flied", "flowed · flowed", "fled · fled", "flew · flew"], "50": ["forbade · forbade", "forbidden · forbade", "forbidded · forbidded", "forbid · forbid"], "51": ["forecasted · forecasted", "forecast · forecasten", "forecost · forecost", "forecasted · forecast"], "52": ["foresaw · foresaw", "foreseen · foresaw", "foreseed · foreseed", "foresaw · foresawed"], "53": ["forgot · forgot", "forgotten · forgot", "forgetted · forgetted", "forgat · forgotten"], "54": ["forgave · forgave", "forgiven · forgave", "forgived · forgived", "forgave · forgived"], "55": ["forsook · forsook", "forsaken · forsook", "forsaked · forsaked", "forsook · forsaked"], "56": ["froze · froze", "frozen · froze", "freezed · freezed", "frozed · frozen"], "57": ["got · get", "getted · getted", "gat · gotten", "gotten · got"], "58": ["gave · gave", "given · gave", "gived · gived", "gave · gived"], "59": ["went · went", "gone · went", "goed · goed", "went · goen"], "60": ["grinded · grinded", "grand · grund", "ground · grounden", "grind · ground"], "61": ["grew · grew", "grown · grew", "growed · growed", "grew · growed"], "62": ["hang · hung", "hanged · hung", "heng · hung", "hung · hang"], "63": ["haved · haved", "has · had", "had · haven", "have · had"], "64": ["heared · heared", "heard · hearen", "hared · hared", "hear · heard"], "65": ["hid · hid", "hidden · hid", "hided · hided", "hid · hided"], "66": ["hitted · hitted", "hat · hit", "hit · hitten", "hit · hitted"], "67": ["holded · holded", "held · holden", "hald · held", "hold · held"], "68": ["hurted · hurted", "hurt · hurten", "hart · hurt", "hurt · hurted"], "69": ["keeped · keeped", "kept · keepen", "kapt · kapt", "keep · kept"], "70": ["kneeled · kneeled", "knelt · kneelen", "knalt · knalt", "kneel · knelt"], "71": ["knitted · knitted", "knat · knit", "knit · knitten", "knit · knitted"], "72": ["knew · knew", "known · knew", "knowed · knowed", "knew · knowed"], "73": ["lay · lain", "lied · lied", "layed · layed", "laid · lain"], "74": ["leaded · leaded", "led · leaden", "lead · lead", "lad · led"], "75": ["lean · lean", "lent · lent", "leant · leanen", "lan · lun"], "76": ["leap · leap", "lept · lept", "leapt · leapen", "lap · lup"], "77": ["learn · learn", "lernt · lernt", "learnt · learnen", "larned · larned"], "78": ["leaved · leaved", "left · leaven", "lave · left", "leave · left"], "79": ["lended · lended", "leant · leant", "lent · lenden", "lend · lent"], "80": ["letted · letted", "lat · let", "let · letten", "let · letted"], "81": ["laid · laid", "lied · lied", "lay · lay", "lain · lay"], "82": ["light · light", "lit · litten", "lat · lit", "light · lit"], "83": ["losed · losed", "loosed · loosed", "lost · losen", "lose · lost"], "84": ["maked · maked", "made · maken", "mad · made", "make · made"], "85": ["meaned · meaned", "ment · ment", "meant · meanen", "mean · meant"], "86": ["meeted · meeted", "met · meeten", "mat · met", "meet · met"], "87": ["misleaded · misleaded", "mislead · mislead", "misled · misleaden", "mislad · misled"], "88": ["misspell · misspell", "misspelt · misspellen", "misspalt · misspalt", "misspell · misspelt"], "89": ["mistook · mistook", "mistaken · mistook", "mistaked · mistaked", "mistook · mistaked"], "90": ["misunderstanded · misunderstanded", "misunderstood · misunderstand", "misunderstod · misunderstod", "misunderstand · misunderstood"], "91": ["mew · mown", "mow · mown", "mown · mowed", "mowed · mow"], "92": ["offsetted · offsetted", "offset · offsetten", "offsat · offset", "offset · offsetted"], "93": ["outdid · outdid", "outdone · outdid", "outdoed · outdoed", "outdid · outdoed"], "94": ["outgrew · outgrew", "outgrown · outgrew", "outgrowed · outgrowed", "outgrew · outgrowed"], "95": ["outran · outran", "outrun · outran", "outrunned · outrunned", "outran · outrunnen"], "96": ["overcame · overcame", "overcome · overcame", "overcomed · overcomed", "overcame · overcomen"], "97": ["overdid · overdid", "overdone · overdid", "overdoed · overdoed", "overdid · overdoed"], "98": ["overheared · overheared", "overheard · overhearen", "overhared · overhared", "overhear · overheard"], "99": ["oversaw · oversaw", "overseen · oversaw", "overseed · overseed", "oversaw · oversawed"], "100": ["overtook · overtook", "overtaken · overtook", "overtaked · overtaked", "overtook · overtaked"], "101": ["overthrew · overthrew", "overthrown · overthrew", "overthrowed · overthrowed", "overthrew · overthrowed"], "102": ["partook · partook", "partaken · partook", "partaked · partaked", "partook · partaked"], "103": ["payed · payed", "paid · payen", "pad · paid", "pay · paid"], "104": ["proove · proven", "proven · proved", "prove · proven", "proved · prove"], "105": ["putted · putted", "pat · put", "put · putten", "put · putted"], "106": ["quitted · quitted", "quat · quit", "quit · quitten", "quit · quitted"], "107": ["readed · readed", "red · red", "read · readen", "rad · read"], "108": ["rebuilded · rebuilded", "rebuilt · rebuilden", "rebild · rebuilt", "rebuild · rebuilt"], "109": ["redid · redid", "redone · redid", "redoed · redoed", "redid · redoed"], "110": ["repayed · repayed", "repaid · repayen", "repad · repaid", "repay · repaid"], "111": ["retook · retook", "retaken · retook", "retaked · retaked", "retook · retaked"], "112": ["rewrote · rewrote", "rewritten · rewrote", "rewrited · rewrited", "rewroten · rewritten"], "113": ["ridded · ridded", "rad · rid", "rid · ridden", "rid · ridded"], "114": ["rode · rode", "ridden · rode", "rided · rided", "rid · ridden"], "115": ["rung · rang", "rang · rang", "rung · rung", "ringed · ringed"], "116": ["rose · rose", "risen · rose", "rised · rised", "raised · raised"], "117": ["ran · ran", "run · ran", "runned · runned", "ran · runnen"], "118": ["saw · seen", "sew · sawn", "sawn · sawed", "sawed · saw"], "119": ["sayed · sayed", "said · sayen", "sad · said", "say · said"], "120": ["saw · saw", "seen · saw", "seed · seed", "sawed · seen"], "121": ["seeked · seeked", "saught · saught", "sought · soughten", "sock · sought"], "122": ["selled · selled", "sold · sellen", "sald · sold", "sell · sold"], "123": ["sended · sended", "sand · sund", "sent · senden", "send · sent"], "124": ["setted · setted", "sat · set", "set · setten", "set · setted"], "125": ["saw · sewn", "sowed · sown", "sewn · sewed", "sew · sew"], "126": ["shook · shook", "shaken · shook", "shaked · shaked", "shook · shaked"], "127": ["shove · shaven", "shaven · shaved", "shave · shaven", "shaved · shave"], "128": ["shore · shorn", "shorn · sheared", "shear · shorn", "sheared · shear"], "129": ["shedded · shedded", "shad · shed", "shed · shedden", "shed · shedded"], "130": ["shined · shined", "shone · shinen", "shan · shun", "shine · shone"], "131": ["shooted · shooted", "shat · shot", "shot · shotten", "shoot · shot"], "132": ["shew · shown", "shown · showed", "show · shown", "showed · show"], "133": ["shrunk · shrank", "shrank · shrank", "shrunk · shrunk", "shrinked · shrinked"], "134": ["shutted · shutted", "shat · shut", "shut · shutten", "shut · shutted"], "135": ["sung · sang", "sang · sang", "sung · sung", "singed · singed"], "136": ["sunk · sank", "sank · sank", "sunk · sunk", "sinked · sinked"], "137": ["sitted · sitted", "sat · sitten", "set · set", "sit · sat"], "138": ["slew · slew", "slain · slew", "slayed · slayed", "slew · slayed"], "139": ["sleeped · sleeped", "slept · sleepen", "slapt · slept", "sleep · slept"], "140": ["slided · slided", "slid · slidden", "slode · slidden", "slide · slid"], "141": ["slang · slung", "slinged · slinged", "slung · slungen", "slang · slang"], "142": ["slank · slunk", "slinked · slinked", "slunk · slunken", "slank · slank"], "143": ["slitted · slitted", "slat · slit", "slit · slitten", "slit · slitted"], "144": ["smell · smell", "smelt · smellen", "smalt · smalt", "smell · smelt"], "145": ["smote · smote", "smitten · smote", "smited · smited", "smit · smitten"], "146": ["sew · sown", "saw · sown", "sown · sowed", "sow · sow"], "147": ["spoke · spoke", "spoken · spoke", "speaked · speaked", "spake · spoken"], "148": ["speed · speed", "sped · speeden", "spad · sped", "speed · sped"], "149": ["spell · spell", "spelt · spellen", "spalt · spalt", "spell · spelt"], "150": ["spended · spended", "spand · spund", "spent · spenden", "spend · spent"], "151": ["spill · spill", "spilt · spillen", "spalt · spalt", "spill · spilt"], "152": ["span · spun", "spinned · spinned", "spun · spunned", "span · span"], "153": ["spitted · spitted", "spit · spitten", "spot · spat", "spate · spit"], "154": ["splitted · splitted", "splat · split", "split · splitten", "split · splitted"], "155": ["spoil · spoil", "spoilt · spoilen", "spalt · spalt", "spoil · spoilt"], "156": ["spreaded · spreaded", "sprad · spread", "spread · spreaden", "spread · spreaded"], "157": ["sprung · sprang", "sprang · sprang", "sprung · sprung", "springed · springed"], "158": ["standed · standed", "stood · standen", "stand · stood", "stod · stod"], "159": ["stole · stole", "stolen · stole", "stealed · stealed", "stoled · stolen"], "160": ["stack · stuck", "sticked · sticked", "stuck · stucken", "stucked · stucked"], "161": ["stang · stung", "stinged · stinged", "stung · stungen", "stang · stang"], "162": ["stunk · stank", "stank · stank", "stunk · stunk", "stinked · stinked"], "163": ["strode · strode", "stridden · strode", "strided · strided", "strid · stridden"], "164": ["stroke · stricken", "striked · striked", "strack · struck", "struck · strucken"], "165": ["strang · strung", "stringed · stringed", "strung · strungen", "strang · strang"], "166": ["strove · strove", "striven · strove", "strived · strived", "stroven · striven"], "167": ["swore · swore", "sworn · swore", "sweared · sweared", "sware · sworn"], "168": ["sweatted · sweatted", "swat · sweat", "sweat · sweatten", "sweated · sweaten"], "169": ["sweeped · sweeped", "swept · sweepen", "swapt · swept", "sweep · swept"], "170": ["swoll · swollen", "swollen · swelled", "swell · swollen", "swelled · swell"], "171": ["swum · swam", "swam · swam", "swum · swum", "swimmed · swimmed"], "172": ["swang · swung", "swinged · swinged", "swung · swungen", "swang · swang"], "173": ["took · took", "taken · took", "taked · taked", "took · taked"], "174": ["teached · teached", "tought · tought", "caught · caught", "taught · taughten"], "175": ["tore · tore", "torn · tore", "teared · teared", "tare · torn"], "176": ["telled · telled", "told · tellen", "tald · told", "tell · told"], "177": ["thank · thunk", "thinked · thinked", "taught · taught", "thaught · thaught"], "178": ["thrive · thrive", "throve · throve", "thriven · throve", "thrive · thriven"], "179": ["threw · threw", "thrown · threw", "throwed · throwed", "threw · throwed"], "180": ["thrusted · thrusted", "thrast · thrust", "thrust · thrusten", "thrust · thrusted"], "181": ["treaded · treaded", "tread · trod", "trodden · tread", "trad · trodden"], "182": ["underwent · underwent", "undergone · underwent", "undergoed · undergoed", "underwent · undergoed"], "183": ["underlaid · underlaid", "underlied · underlied", "underlay · underlay", "underlain · underlay"], "184": ["understanded · understanded", "understood · understand", "understod · understod", "understand · understood"], "185": ["undertook · undertook", "undertaken · undertook", "undertaked · undertaked", "undertook · undertaked"], "186": ["undid · undid", "undone · undid", "undoed · undoed", "undid · undoed"], "187": ["upholded · upholded", "upheld · upholden", "uphald · upheld", "uphold · upheld"], "188": ["upsetted · upsetted", "upsat · upset", "upset · upsetten", "upset · upsetted"], "189": ["woke · woke", "woken · woke", "waked · waked", "woked · woken"], "190": ["wore · wore", "worn · wore", "weared · weared", "ware · worn"], "191": ["wove · wove", "woven · wove", "weaved · weaved", "woved · woven"], "192": ["weeped · weeped", "wept · weepen", "wapt · wept", "weep · wept"], "193": ["wetted · wetted", "wat · wet", "wet · wetten", "wet · wetted"], "194": ["winned · winned", "wan · won", "won · winnen", "win · won"], "195": ["winded · winded", "wand · wound", "wound · wounden", "wind · wound"], "196": ["withdrew · withdrew", "withdrawn · withdrew", "withdrawed · withdrawed", "withdrew · withdrawed"], "197": ["withholded · withholded", "withheld · withholden", "withhald · withheld", "withhold · withheld"], "198": ["withstanded · withstanded", "withstood · withstand", "withstod · withstod", "withstand · withstood"], "199": ["wrang · wrung", "wringed · wringed", "wrung · wrungen", "wrang · wrang"], "200": ["wrote · wrote", "written · wrote", "writed · writed", "wroten · written"]};
+    const MEANING_DISTRACTORS = {"1": [140, 65, 114, 2], "2": [1, 3, 38, 114], "3": [126, 173, 84, 111], "4": [10, 5, 6, 13], "5": [6, 175, 190, 64], "6": [5, 10, 40, 4], "7": [28, 96, 4, 5], "8": [4, 5, 6, 9], "9": [12, 79, 123, 150], "10": [6, 4, 80, 124], "11": [12, 113, 13, 9], "12": [9, 195, 11, 45], "13": [200, 145, 4, 11], "14": [17, 148, 42, 9], "15": [61, 72, 132, 91], "16": [17, 147, 5, 6], "17": [14, 16, 148, 42], "18": [199, 115, 165, 157], "19": [51, 24, 22, 16], "20": [12, 11, 21, 23], "21": [22, 23, 20, 77], "22": [21, 10, 20, 23], "23": [21, 20, 22, 73], "24": [29, 31, 51, 19], "25": [24, 174, 31, 27], "26": [83, 28, 2, 116], "27": [48, 199, 18, 161], "28": [7, 29, 96, 26], "29": [24, 31, 28, 22], "30": [192, 69, 139, 169], "31": [105, 24, 29, 134], "32": [159, 39, 36, 43], "33": [34, 115, 135, 32], "34": [59, 186, 33, 93], "35": [36, 118, 37, 38], "36": [35, 32, 37, 38], "37": [38, 133, 136, 162], "38": [37, 166, 178, 58], "39": [170, 122, 144, 149], "40": [6, 168, 10, 24], "41": [43, 122, 176, 49], "42": [43, 14, 17, 148], "43": [42, 70, 41, 32], "44": [82, 46, 45, 53], "45": [12, 195, 60, 42], "46": [44, 66, 137, 45], "47": [49, 48, 120, 42], "48": [27, 199, 18, 161], "49": [47, 41, 46, 48], "50": [53, 54, 52, 55], "51": [52, 53, 19, 24], "52": [55, 54, 53, 51], "53": [54, 50, 52, 51], "54": [53, 52, 55, 50], "55": [52, 54, 102, 50], "56": [52, 47, 54, 55], "57": [10, 80, 124, 193], "58": [38, 166, 178, 63], "59": [34, 61, 57, 58], "60": [12, 195, 45, 9], "61": [179, 94, 15, 72], "62": [63, 135, 18, 48], "63": [127, 78, 62, 191], "64": [128, 5, 175, 190], "65": [114, 140, 1, 66], "66": [46, 137, 68, 65], "67": [197, 20, 62, 63], "68": [66, 22, 31, 105], "69": [192, 139, 169, 30], "70": [43, 69, 71, 72], "71": [46, 66, 72, 106], "72": [15, 61, 132, 71], "73": [138, 103, 119, 74], "74": [75, 76, 79, 77], "75": [77, 76, 74, 85], "76": [75, 74, 77, 78], "77": [75, 74, 78, 76], "78": [191, 74, 77, 75], "79": [74, 9, 123, 150], "80": [10, 124, 57, 74], "81": [83, 13, 58, 65], "82": [44, 81, 80, 57], "83": [81, 26, 116, 78], "84": [173, 189, 89, 126], "85": [75, 86, 77, 84], "86": [85, 57, 10, 80], "87": [88, 89, 107, 156], "88": [87, 122, 144, 170], "89": [173, 84, 102, 111], "90": [198, 158, 88, 185], "91": [146, 15, 61, 72], "92": [124, 188, 10, 80], "93": [97, 186, 34, 109], "94": [61, 101, 179, 91], "95": [21, 97, 77, 92], "96": [99, 100, 97, 7], "97": [99, 96, 100, 101], "98": [99, 97, 100, 96], "99": [100, 96, 97, 98], "100": [185, 99, 96, 101], "101": [100, 97, 179, 94], "102": [100, 89, 111, 173], "103": [73, 119, 110, 138], "104": [38, 58, 127, 166], "105": [31, 134, 10, 46], "106": [46, 66, 71, 143], "107": [181, 156, 74, 113], "108": [107, 113, 110, 12], "109": [186, 107, 110, 114], "110": [103, 107, 109, 111], "111": [173, 100, 89, 102], "112": [13, 145, 114, 116], "113": [114, 11, 107, 115], "114": [116, 65, 113, 163], "115": [18, 199, 135, 157], "116": [114, 115, 113, 83], "117": [115, 21, 113, 194], "118": [146, 125, 119, 132], "119": [138, 73, 103, 118], "120": [121, 125, 124, 122], "121": [120, 122, 123, 124], "122": [144, 149, 170, 176], "123": [9, 79, 158, 121], "124": [10, 80, 120, 188], "125": [120, 118, 146, 124], "126": [127, 130, 173, 189], "127": [126, 63, 130, 191], "128": [167, 64, 129, 5], "129": [128, 148, 134, 132], "130": [126, 127, 140, 133], "131": [132, 134, 130, 137], "132": [146, 131, 15, 61], "133": [162, 136, 37, 142], "134": [131, 124, 129, 31], "135": [136, 141, 161, 172], "136": [162, 135, 142, 133], "137": [153, 143, 124, 154], "138": [119, 73, 143, 103], "139": [169, 69, 30, 192], "140": [141, 142, 163, 143], "141": [142, 161, 172, 135], "142": [141, 136, 162, 133], "143": [154, 137, 153, 141], "144": [122, 149, 170, 151], "145": [13, 200, 130, 140], "146": [132, 118, 91, 125], "147": [150, 16, 148, 156], "148": [150, 149, 14, 17], "149": [122, 144, 151, 170], "150": [148, 147, 158, 9], "151": [149, 152, 153, 155], "152": [153, 151, 155, 150], "153": [152, 154, 137, 151], "154": [143, 153, 137, 152], "155": [151, 149, 152, 153], "156": [107, 181, 150, 148], "157": [165, 135, 115, 161], "158": [123, 150, 198, 161], "159": [32, 170, 122, 144], "160": [162, 142, 136, 158], "161": [165, 162, 172, 141], "162": [161, 136, 160, 142], "163": [166, 164, 165, 114], "164": [163, 166, 165, 126], "165": [161, 157, 164, 163], "166": [163, 164, 165, 178], "167": [168, 128, 190, 170], "168": [167, 170, 169, 6], "169": [139, 192, 167, 69], "170": [122, 144, 149, 39], "171": [172, 167, 170, 169], "172": [161, 141, 135, 165], "173": [189, 111, 84, 89], "174": [175, 176, 25, 173], "175": [5, 190, 64, 174], "176": [122, 144, 39, 170], "177": [142, 37, 136, 133], "178": [166, 38, 179, 180], "179": [61, 101, 178, 132], "180": [178, 179, 22, 24], "181": [107, 156, 74, 175], "182": [183, 185, 186, 184], "183": [185, 182, 184, 186], "184": [185, 182, 183, 158], "185": [183, 100, 184, 182], "186": [182, 109, 34, 93], "187": [197, 20, 188, 108], "188": [124, 92, 10, 57], "189": [173, 84, 126, 191], "190": [167, 5, 175, 64], "191": [78, 190, 127, 63], "192": [169, 69, 30, 139], "193": [10, 124, 57, 190], "194": [195, 152, 199, 8], "195": [194, 12, 45, 60], "196": [198, 197, 195, 179], "197": [198, 196, 187, 67], "198": [197, 158, 196, 184], "199": [18, 115, 165, 157], "200": [13, 199, 145, 189]};
 
     /* =========================================================================
        2. AUDIO & SOUND EFFECTS ENGINE (SINGLE-CHANNEL, FAST GAP, NO OVERLAP)
@@ -1490,6 +1575,8 @@
         memReports: [],
         memSession: null,
         quizMode: "forms",
+        quizHideWord: false,
+        quizBankVer: 2,
         quizCycles: {
           forms: {
             cycleNum: 1,
@@ -1501,6 +1588,7 @@
             maxCombo: 0,
             wrongIds: [],
             wrongMap: {},
+            lastPicked: {},
             reports: [],
             startedAt: Date.now(),
             activeQ: null
@@ -1515,6 +1603,7 @@
             maxCombo: 0,
             wrongIds: [],
             wrongMap: {},
+            lastPicked: {},
             reports: [],
             startedAt: Date.now(),
             activeQ: null
@@ -1540,6 +1629,9 @@
       if (merged.quizMode !== "forms" && merged.quizMode !== "meaning") {
         merged.quizMode = "forms";
       }
+      merged.quizHideWord = Boolean(merged.quizHideWord);
+      const needsBankUpgrade = (merged.quizBankVer !== 2);
+      merged.quizBankVer = 2;
       if (!Array.isArray(merged.memQueue) || merged.memQueue.length === 0) {
         const doneSet = new Set(merged.memDoneIds || []);
         const rem = VERBS.map(v => v.id).filter(id => !doneSet.has(id));
@@ -1563,20 +1655,22 @@
         if (!Array.isArray(qc.wrongIds)) qc.wrongIds = [];
         if (!Array.isArray(qc.reports)) qc.reports = [];
         if (!qc.wrongMap || typeof qc.wrongMap !== "object") qc.wrongMap = {};
+        if (!qc.lastPicked || typeof qc.lastPicked !== "object") qc.lastPicked = {};
         if (!Array.isArray(qc.queue) || qc.queue.length === 0) {
           const doneSet = new Set(qc.doneIds);
           const rem = VERBS.map(v => v.id).filter(id => !doneSet.has(id));
           qc.queue = shuffleIds(rem.length ? rem : VERBS.map(v => v.id));
         }
-        // Sanitize activeQ so answeredIdx is strictly null or a valid choice index (0..2)
         if (qc.activeQ && typeof qc.activeQ === "object") {
           const validChoices = Array.isArray(qc.activeQ.choices) && qc.activeQ.choices.length === 3 &&
             qc.activeQ.choices.every(c => c && typeof c.text === "string" && typeof c.isCorrect === "boolean");
           const validVerb = Boolean(VERB_MAP[qc.activeQ.verbId]);
           const idx = qc.activeQ.answeredIdx;
           const validIdx = (idx === null || (typeof idx === "number" && Number.isInteger(idx) && idx >= 0 && idx < 3));
-          if (!validChoices || !validVerb || !validIdx) {
+          if (!validChoices || !validVerb || !validIdx || (needsBankUpgrade && idx === null)) {
             qc.activeQ = null;
+          } else {
+            qc.activeQ.revealed = Boolean(qc.activeQ.revealed);
           }
         } else {
           qc.activeQ = null;
@@ -1884,47 +1978,38 @@
     /* =========================================================================
        6. QUIZ LOGIC (2 MODES: FORMS & MEANING, 200-CYCLE + AUTO-RESUME)
        ========================================================================= */
-    function generatePlausibleFormChoices(v) {
+    function pickTwoDistinctFromFour(pool4, lastKeyMap, verbId) {
+      const items = Array.isArray(pool4) ? pool4.slice(0, 4) : [];
+      if (items.length <= 2) return items;
+      const pairs = [
+        [0, 1], [0, 2], [0, 3],
+        [1, 2], [1, 3], [2, 3]
+      ].filter(p => p[1] < items.length);
+      const prevKey = lastKeyMap && lastKeyMap[verbId] ? lastKeyMap[verbId] : null;
+      const freshPairs = pairs.filter(p => `${p[0]}-${p[1]}` !== prevKey);
+      const pool = freshPairs.length > 0 ? freshPairs : pairs;
+      const chosenPair = pool[Math.floor(Math.random() * pool.length)];
+      if (lastKeyMap) {
+        lastKeyMap[verbId] = `${chosenPair[0]}-${chosenPair[1]}`;
+      }
+      return [items[chosenPair[0]], items[chosenPair[1]]];
+    }
+
+    function generatePlausibleFormChoices(v, lastKeyMap) {
       const correct = `${v.past} · ${v.pp}`;
-      const distractors = new Set();
-
-      const reg = v.base.endsWith("e") ? `${v.base}d` : `${v.base}ed`;
-      distractors.add(`${reg} · ${reg}`);
-
-      if (v.past !== v.pp) {
-        distractors.add(`${v.pp} · ${v.past}`);
-        distractors.add(`${v.past} · ${v.past}`);
-        distractors.add(`${v.pp} · ${v.pp}`);
-      } else {
-        distractors.add(`${v.past} · ${v.base}en`);
-        distractors.add(`${v.base} · ${v.past}`);
-      }
-
-      const samePat = VERBS.filter(x => x.id !== v.id && x.pattern === v.pattern);
-      for (let i = 0; i < 8 && distractors.size < 4; i++) {
-        const pick = samePat[Math.floor(Math.random() * samePat.length)];
-        if (pick) distractors.add(`${pick.past} · ${pick.pp}`);
-      }
-
-      const pool = Array.from(distractors).filter(x => x !== correct);
-      const picked = shuffleIds(pool).slice(0, 2);
+      const bank4 = FORM_DISTRACTORS[v.id] || FORM_DISTRACTORS[String(v.id)] || [];
+      const picked = pickTwoDistinctFromFour(bank4, lastKeyMap, v.id);
       return shuffleIds([correct, ...picked]).map(text => ({
         text,
         isCorrect: text === correct
       }));
     }
 
-    function generateMeaningChoices(v) {
+    function generateMeaningChoices(v, lastKeyMap) {
       const correct = v.meaning;
-      const coreWords = correct.split(/[,·()~\s]+/).filter(w => w.length >= 2);
-      let candidates = VERBS.filter(x => {
-        if (x.id === v.id || x.meaning === correct) return false;
-        return !coreWords.some(cw => x.meaning.includes(cw));
-      });
-      if (candidates.length < 2) {
-        candidates = VERBS.filter(x => x.id !== v.id && x.meaning !== correct);
-      }
-      const picked = shuffleIds(candidates).slice(0, 2).map(x => x.meaning);
+      const bankIds4 = MEANING_DISTRACTORS[v.id] || MEANING_DISTRACTORS[String(v.id)] || [];
+      const bankMeanings4 = bankIds4.map(id => VERB_MAP[id] && VERB_MAP[id].meaning).filter(Boolean);
+      const picked = pickTwoDistinctFromFour(bankMeanings4, lastKeyMap, v.id);
       return shuffleIds([correct, ...picked]).map(text => ({
         text,
         isCorrect: text === correct
@@ -1935,6 +2020,7 @@
       const safeMode = (mode === "meaning") ? "meaning" : "forms";
       const qc = state.quizCycles[safeMode];
       if (!qc) return;
+      if (!qc.lastPicked || typeof qc.lastPicked !== "object") qc.lastPicked = {};
       if (
         qc.activeQ &&
         VERB_MAP[qc.activeQ.verbId] &&
@@ -1950,11 +2036,14 @@
       }
       const nextId = qc.queue[0];
       const v = VERB_MAP[nextId];
-      const choices = safeMode === "forms" ? generatePlausibleFormChoices(v) : generateMeaningChoices(v);
+      const choices = safeMode === "forms"
+        ? generatePlausibleFormChoices(v, qc.lastPicked)
+        : generateMeaningChoices(v, qc.lastPicked);
       qc.activeQ = {
         verbId: nextId,
         choices,
-        answeredIdx: null
+        answeredIdx: null,
+        revealed: false
       };
     }
 
@@ -2415,6 +2504,7 @@
       const isUserCorrect = answered && q.choices[q.answeredIdx] && q.choices[q.answeredIdx].isCorrect;
       const rightChoice = q.choices.find(c => c.isCorrect);
       const rightAnswerText = rightChoice ? rightChoice.text : (mode === "forms" ? `${v.past} · ${v.pp}` : v.meaning);
+      const isWordHidden = (mode === "forms") && state.quizHideWord && !q.revealed && !answered;
 
       return `
         <div class="scroll-area">
@@ -2437,14 +2527,31 @@
           </div>
 
           <div class="quiz-prompt-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <span class="vcard-pat" style="font-size:12px;">${mode === "forms" ? "원형을 보고 과거 · 과거분사 선택" : "3단 변화를 보고 알맞은 뜻 선택"}</span>
-              <button type="button" class="speak-mini" data-action="${answered ? "speak-triple" : "speak-one"}" data-id="${v.id}" data-word="${esc(v.base)}">🔊</button>
+            <div class="quiz-card-top">
+              ${mode === "forms" ? `
+                <button type="button" class="hide-toggle-btn ${state.quizHideWord ? "on" : ""}" data-action="toggle-quiz-hide">
+                  ${state.quizHideWord ? "🙈 HIDE ON" : "👁️ HIDE OFF"}
+                </button>
+              ` : `<span></span>`}
+
+              <div class="quiz-top-right">
+                ${answered ? `
+                  <button type="button" class="quiz-next-inline" data-action="quiz-next">다음 →</button>
+                ` : ""}
+                <button type="button" class="speak-mini" data-action="${(answered || mode === "meaning") ? "speak-triple" : "speak-one"}" data-id="${v.id}" data-word="${esc(v.base)}">🔊</button>
+              </div>
             </div>
 
             ${mode === "forms" ? `
-              <div class="quiz-main-word">${esc(v.base)}</div>
-              <div style="font-size:16px; font-weight:800; color:var(--indigo); margin-top:4px;">${esc(v.ipa)}</div>
+              ${isWordHidden ? `
+                <button type="button" class="quiz-hidden-cover" data-action="reveal-quiz-word">
+                  <span>🙈 단어 가림</span>
+                  <span style="font-size:12px; font-weight:800; opacity:0.8;">터치해서 단어 보기</span>
+                </button>
+              ` : `
+                <div class="quiz-main-word">${esc(v.base)}</div>
+                <div style="font-size:16px; font-weight:800; color:var(--indigo); margin-top:4px;">${esc(v.ipa)}</div>
+              `}
               <div style="font-size:17px; font-weight:800; color:var(--muted); margin-top:6px;">${esc(v.meaning)}</div>
             ` : `
               <div class="quiz-main-word" style="font-size:25px;">${esc(v.base)} · ${esc(v.past)} · ${esc(v.pp)}</div>
@@ -2479,7 +2586,7 @@
             <div class="quiz-result-box ${isUserCorrect ? "is-ok" : "is-bad"}">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                 <div style="min-width:0; flex:1;">
-                  <div style="font-size:18px; font-weight:900; color:${isUserCorrect ? "#065f46" : "#be123c"};">
+                  <div style="font-size:17px; font-weight:900; color:${isUserCorrect ? "#065f46" : "#be123c"};">
                     ${isUserCorrect ? `⭕ 정답입니다! (정답률 ${accPct}%)` : `❌ 오답입니다! (정답률 ${accPct}%)`}
                   </div>
                   <div style="font-size:15px; font-weight:900; color:var(--indigo); margin-top:4px;">
@@ -2496,7 +2603,6 @@
                   💡 정답: ${esc(rightAnswerText)}
                 </div>
               ` : ""}
-              <button type="button" class="btn-primary" data-action="quiz-next" style="margin-top:12px;">다음 문제 →</button>
             </div>
           ` : ""}
         </div>
@@ -2943,6 +3049,23 @@
         nextQuizQuestion();
       } else if (act === "reset-quiz") {
         resetQuizCycle();
+      } else if (act === "toggle-quiz-hide") {
+        playFx("tap");
+        state.quizHideWord = !state.quizHideWord;
+        const qc = state.quizCycles.forms;
+        if (qc && qc.activeQ && state.quizHideWord) {
+          qc.activeQ.revealed = false;
+        }
+        saveState();
+        render();
+      } else if (act === "reveal-quiz-word") {
+        playFx("tap");
+        const qc = state.quizCycles.forms;
+        if (qc && qc.activeQ) {
+          qc.activeQ.revealed = true;
+          saveState();
+          render();
+        }
       } else if (act === "set-rep-sub") {
         state.repSub = target.dataset.sub;
         saveState();
